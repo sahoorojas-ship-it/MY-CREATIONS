@@ -17,5 +17,8 @@
             "database": "MyFirstFile",
             "username": "ESAN SAHOO"
         }
-    ]
+    ],
+    "java.dependency.packagePresentation": "hierarchical",
+    "java.dependency.syncWithFolderExplorer": false,
+    "java.project.explorer.showNonJavaResources": false
 }
