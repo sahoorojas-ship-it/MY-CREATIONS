@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamaha FSX80C — My First Guitar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0b0a08;
+    --surface:#161209;
+    --surface-2:#1f1a11;
+    --wood:#8a5a35;
+    --wood-deep:#5c3a20;
+    --gold:#c9a15a;
+    --bone:#f1ead9;
+    --muted:#a99d89;
+    --hair: rgba(241,234,217,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--bone);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--gold); color:var(--void); }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ---------- background texture: faint spotlight ---------- */
+  .stage-glow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(700px 500px at 78% 12%, rgba(202,161,90,0.10), transparent 60%),
+      radial-gradient(900px 700px at 10% 90%, rgba(138,90,53,0.08), transparent 60%);
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  header.top{
+    position:relative;
+    z-index:5;
+    padding:28px 0 0;
+  }
+  .top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:13px;
+    letter-spacing:0.02em;
+    color:var(--muted);
+    border-bottom:1px solid var(--hair);
+    padding-bottom:18px;
+  }
+  .top-row .mark{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:19px;
+    color:var(--bone);
+    letter-spacing:0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    align-items:center;
+    gap:24px;
+    padding:64px 0 40px;
+    min-height:78vh;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(46px, 6.4vw, 84px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    margin:0 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold);
+  }
+  .hero .sub{
+    max-width:38ch;
+    font-size:17px;
+    line-height:1.6;
+    color:var(--muted);
+    margin:0 0 30px;
+  }
+  .hero .tags{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .hero .tags span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  .hero-art{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100%;
+  }
+  .hero-art .halo{
+    position:absolute;
+    width:420px; height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(201,161,90,0.20) 0%, rgba(201,161,90,0.05) 45%, transparent 70%);
+    filter:blur(2px);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{ transform:scale(1); opacity:0.9; }
+    50%{ transform:scale(1.06); opacity:1; }
+  }
+  .hero-art img{
+    position:relative;
+    width:min(320px, 78%);
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,0.55));
+    opacity:0;
+    transform:translateY(28px);
+    animation:rise 1.1s cubic-bezier(.2,.8,.2,1) 0.15s forwards;
+  }
+  @keyframes rise{
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* fret-line divider used between sections — a real neck detail, not decoration */
+  .fret-divider{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:0;
+    padding:6px 0;
+  }
+  .fret-divider .line{ flex:1; height:1px; background:var(--hair); }
+  .fret-divider .inlay{
+    display:flex; gap:26px; padding:0 22px;
+  }
+  .fret-divider .inlay i{
+    width:5px; height:5px; border-radius:50%;
+    background:var(--wood);
+    display:block;
+  }
+
+  /* ---------- STORY ---------- */
+  .story{
+    position:relative; z-index:2;
+    padding:86px 0 70px;
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+  }
+  .story .kicker{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--gold);
+    margin:0 0 18px;
+  }
+  .story p{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--bone);
+    margin:0 0 20px;
+    max-width:56ch;
+  }
+  .story p.muted{ color:var(--muted); }
+  .story .quote{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(26px, 2.6vw, 34px);
+    line-height:1.35;
+    color:var(--bone);
+    margin:0;
+  }
+
+  /* ---------- FEATURES (fret-marker rows) ---------- */
+  .features{
+    position:relative; z-index:2;
+    padding:70px 0 40px;
+  }
+  .features .head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:44px;
+    gap:20px;
+  }
+  .features .head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(30px, 3.4vw, 42px);
+    margin:0;
+  }
+  .features .head p{
+    color:var(--muted);
+    font-size:15px;
+    max-width:30ch;
+    margin:0;
+  }
+
+  .feat-row{
+    display:grid;
+    grid-template-columns:64px 1fr 1.3fr;
+    gap:28px;
+    align-items:start;
+    padding:28px 0;
+    border-top:1px solid var(--hair);
+  }
+  .feat-row:last-child{ border-bottom:1px solid var(--hair); }
+
+  .feat-mark{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--wood);
+    font-size:15px;
+    padding-top:4px;
+  }
+  .feat-inlay{
+    display:flex; gap:6px; margin-top:8px;
+  }
+  .feat-inlay i{
+    width:5px; height:5px; border-radius:50%;
+    background:var(--gold);
+    opacity:0.85;
+  }
+  .feat-row h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    color:var(--bone);
+  }
+  .feat-row p{
+    margin:0;
+    color:var(--muted);
+    font-size:15.5px;
+    line-height:1.65;
+    max-width:52ch;
+  }
+
+  /* ---------- SPEC LEDGER ---------- */
+  .ledger{
+    position:relative; z-index:2;
+    padding:80px 0 60px;
+  }
+  .ledger .head{
+    margin-bottom:40px;
+  }
+  .ledger .head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(30px, 3.4vw, 42px);
+    margin:0 0 10px;
+  }
+  .ledger .head p{ color:var(--muted); font-size:15px; margin:0; }
+
+  .ledger-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:0 60px;
+    border-top:1px solid var(--hair);
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:15px 0;
+    border-bottom:1px solid var(--hair);
+    font-size:14.5px;
+  }
+  .spec-row .k{ color:var(--muted); }
+  .spec-row .v{ color:var(--bone); text-align:right; font-weight:500; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    position:relative; z-index:2;
+    padding:110px 0 60px;
+    text-align:center;
+  }
+  .closing .string-anim{
+    width:220px;
+    height:40px;
+    margin:0 auto 40px;
+  }
+  .closing h2{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(30px, 4vw, 46px);
+    line-height:1.3;
+    max-width:16ch;
+    margin:0 auto 18px;
+  }
+  .closing h2 .gold{ color:var(--gold); font-style:normal; font-weight:500; }
+  .closing p{
+    color:var(--muted);
+    font-size:15px;
+    margin:0;
+  }
+
+  footer{
+    position:relative; z-index:2;
+    padding:34px 0 40px;
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:var(--muted);
+    border-top:1px solid var(--hair);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .wrap{ padding:0 20px; }
+    .hero{ grid-template-columns:1fr; gap:8px; padding:44px 0 20px; min-height:auto; }
+    .hero-art{ order:-1; height:280px; }
+    .hero-art .halo{ width:280px; height:280px; }
+    .story{ grid-template-columns:1fr; gap:24px; padding:56px 0 40px; }
+    .feat-row{ grid-template-columns:40px 1fr; }
+    .feat-row h3, .feat-row p{ grid-column:2; }
+    .ledger-grid{ grid-template-columns:1fr; }
+    footer{ flex-direction:column; gap:8px; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage-glow"></div>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-row">
+      <span class="mark">Yamaha FSX80C</span>
+      <span>Concert Cutaway · Black Gloss</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>My first<br><em>guitar.</em></h1>
+      <p class="sub">Solid spruce top, black gloss finish, and a low, comfortable cutaway body — the guitar I learned to play scales on, badly, and then not so badly.</p>
+      <div class="tags">
+        <span><i class="dot"></i>Concert Cutaway</span>
+        <span><i class="dot"></i>Spruce Top</span>
+        <span><i class="dot"></i>ART Pickup System</span>
+        <span><i class="dot"></i>Handcrafted in India</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="halo"></div>
+      <img src="https://m.media-amazon.com/images/I/619u4rIsowL.jpg" alt="Yamaha FSX80C acoustic-electric guitar in black gloss finish">
+    </div>
+  </section>
+
+  <div class="fret-divider">
+    <div class="line"></div>
+    <div class="inlay"><i></i><i></i></div>
+    <div class="line"></div>
+  </div>
+
+  <section class="story">
+    <div>
+      <p class="kicker">Where it started</p>
+      <p class="quote">Every guitarist remembers the first one that was theirs.</p>
+    </div>
+    <div>
+      <p>This one's mine. It arrived in black — the kind of black that catches light along the cutaway and disappears everywhere else — and it's been the instrument every chord, every callus, and every half-finished song has come from since.</p>
+      <p class="muted">It isn't the most expensive guitar in a shop window, and it doesn't need to be. It's the one that was there for the part where you're bad at something before you're good at it, which is really the only part that matters.</p>
+    </div>
+  </section>
+
+  <div class="fret-divider">
+    <div class="line"></div>
+    <div class="inlay"><i></i></div>
+    <div class="line"></div>
+  </div>
+
+  <section class="features">
+    <div class="head">
+      <h2>What it brings to the table</h2>
+      <p>Built for a warm, resonant tone whether it's unplugged in a bedroom or on a small stage.</p>
+    </div>
+
+    <div class="feat-row">
+      <div class="feat-mark">3rd fret<div class="feat-inlay"><i></i></div></div>
+      <h3>Concert cutaway body</h3>
+      <p>A slimmer, contoured body than a standard dreadnought, with a cutaway that opens up the upper frets — easier to hold, easier to reach, and easier to play for hours without noticing the time.</p>
+    </div>
+
+    <div class="feat-row">
+      <div class="feat-mark">5th fret<div class="feat-inlay"><i></i></div></div>
+      <h3>Solid spruce top</h3>
+      <p>The top board is what moves the air — spruce gives it a bright, clear voice with plenty of headroom, so notes stay defined whether you're fingerpicking softly or strumming hard.</p>
+    </div>
+
+    <div class="feat-row">
+      <div class="feat-mark">7th fret<div class="feat-inlay"><i></i></div></div>
+      <h3>ART pickup system</h3>
+      <p>Yamaha's onboard pickup is tuned to carry the guitar's natural acoustic character into an amp or a PA, so plugging in doesn't mean trading away the tone it has unplugged.</p>
+    </div>
+
+    <div class="feat-row">
+      <div class="feat-mark">12th fret<div class="feat-inlay"><i></i><i></i></div></div>
+      <h3>Rosewood fingerboard &amp; black gloss finish</h3>
+      <p>A rosewood board for a smooth, fast feel under the fingers, finished in a deep black gloss that's as much a part of the look as the sound.</p>
+    </div>
+  </section>
+
+  <div class="fret-divider">
+    <div class="line"></div>
+    <div class="inlay"><i></i><i></i></div>
+    <div class="line"></div>
+  </div>
+
+  <section class="ledger">
+    <div class="head">
+      <h2>Build sheet</h2>
+      <p>The specifics, for the curious.</p>
+    </div>
+    <div class="ledger-grid">
+      <div>
+        <div class="spec-row"><span class="k">Body shape</span><span class="v">Concert Cutaway</span></div>
+        <div class="spec-row"><span class="k">Top material</span><span class="v">Solid Spruce</span></div>
+        <div class="spec-row"><span class="k">Back &amp; sides</span><span class="v">Tonewood</span></div>
+        <div class="spec-row"><span class="k">Neck material</span><span class="v">Tonewood</span></div>
+        <div class="spec-row"><span class="k">Fingerboard</span><span class="v">Rosewood</span></div>
+        <div class="spec-row"><span class="k">Finish</span><span class="v">Black Gloss</span></div>
+      </div>
+      <div>
+        <div class="spec-row"><span class="k">Scale length</span><span class="v">634mm (25")</span></div>
+        <div class="spec-row"><span class="k">Nut width</span><span class="v">43mm (1 11/16")</span></div>
+        <div class="spec-row"><span class="k">Total length</span><span class="v">1021mm (40 3/16")</span></div>
+        <div class="spec-row"><span class="k">Body width</span><span class="v">380mm (14 15/16")</span></div>
+        <div class="spec-row"><span class="k">Electronics</span><span class="v">Yamaha ART Pickup</span></div>
+        <div class="spec-row"><span class="k">Origin</span><span class="v">Handcrafted in India</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <svg class="string-anim" viewBox="0 0 220 40" aria-hidden="true">
+      <line id="string-line" x1="10" y1="20" x2="210" y2="20" stroke="#c9a15a" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <h2>First of many, <span class="gold">hopefully.</span></h2>
+    <p>Here's to the next thousand hours with it.</p>
+  </section>
+
+  <footer>
+    <span>Yamaha FSX80C — Concert Cutaway Acoustic-Electric</span>
+    <span>Black Gloss Finish</span>
+  </footer>
+
+</div>
+
+<script>
+  // Single deliberate moment: the string settles after a gentle pluck, once on load.
+  const stringLine = document.getElementById('string-line');
+  if (stringLine && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animatePluck();
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.6 });
+    observer.observe(stringLine);
+  }
+
+  function animatePluck(){
+    let start = null;
+    const duration = 1800;
+    const amplitude = 7;
+    const decay = 3.2;
+
+    function frame(ts){
+      if(!start) start = ts;
+      const t = (ts - start) / duration;
+      if (t >= 1){
+        stringLine.setAttribute('y1', 20);
+        stringLine.setAttribute('y2', 20);
+        return;
+      }
+      const damp = Math.exp(-decay * t);
+      const offset = Math.sin(t * 26) * amplitude * damp;
+      stringLine.setAttribute('y1', 20 + offset);
+      stringLine.setAttribute('y2', 20 - offset * 0.0); // straight line, whole string moves
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+</script>
+
+</body>
+</html>

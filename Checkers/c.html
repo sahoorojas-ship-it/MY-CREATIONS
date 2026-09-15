@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Canvas Squares</title>
+    <style>
+        canvas {
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="myCanvas" width="500" height="400"></canvas>
+
+    <script>
+        // 1. Get the canvas element and its 2D rendering context
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 2. Draw two BIG squares (Size: 100x100 pixels)
+        ctx.fillStyle = '#3498db'; // Blue
+        ctx.fillRect(50, 50, 100, 100); // arguments: x, y, width, height
+
+        ctx.fillStyle = '#e74c3c'; // Red
+        ctx.fillRect(200, 50, 100, 100);
+
+        // 3. Draw two SMALL squares (Size: 40x40 pixels)
+        ctx.fillStyle = '#2ecc71'; // Green
+        ctx.fillRect(50, 200, 40, 40);
+
+        ctx.fillStyle = '#f1c40f'; // Yellow
+        ctx.fillRect(200, 200, 40, 40);
+    </script>
+
+</body>
+</html>
