@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India–My Motherland | DAV Class 6 SST Chapter 6</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-sidebar: #f8f9fa;
+      --bg-infobox: #f8f9fa;
+      --bg-dyk: #eef6ff;
+      --border-dyk: #3366cc;
+      --text-main: #202122;
+      --text-muted: #54595d;
+      --border-color: #a2a9b1;
+      --border-light: #eaecf0;
+      --link-color: #3366cc;
+      --highlight-word: #0b57d0;
+      --highlight-sent: #137333;
+      --bg-sent-hover: #e6f4ea;
+      --tooltip-bg: #ffffff;
+      --search-mark: #fff3a8;
+    }
+
+ /*h1, h2, h3, h4, h5, h6 {
+    color: red !important;
+  }*/
+
+    body.dark-mode {
+      --bg-page: #101418;
+      --bg-sidebar: #1a1f24;
+      --bg-infobox: #1a1f24;
+      --bg-dyk: #162436;
+      --border-dyk: #6d9eeb;
+      --text-main: #eaecf0;
+      --text-muted: #a2a9b1;
+      --border-color: #54595d;
+      --border-light: #2c3238;
+      --link-color: #6d9eeb;
+      --highlight-word: #8ab4f8;
+      --highlight-sent: #81c995;
+      --bg-sent-hover: #1e3326;
+      --tooltip-bg: #20262c;
+      --search-mark: #665200;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.68;
+      font-size: 15px;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-page);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .globe-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #000080;
+      font-size: 14px;
+    }
+
+    .brand-title {
+      font-family: "Linux Libertine", Georgia, Times, serif;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      font-weight: bold;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    #searchInput {
+      padding: 6px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      width: 190px;
+    }
+
+    button {
+      padding: 6px 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-sidebar);
+      color: var(--text-main);
+      cursor: pointer;
+      border-radius: 2px;
+      font-size: 13px;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    /* Main Grid Layout */
+    .container {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      gap: 28px;
+    }
+
+    /* Left Sidebar (Table of Contents) */
+    aside.toc {
+      position: sticky;
+      top: 70px;
+      align-self: start;
+      border-right: 1px solid var(--border-light);
+      padding-right: 16px;
+      font-size: 13.5px;
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+    }
+
+    .toc-title {
+      font-weight: bold;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .toc ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .toc li {
+      margin-bottom: 7px;
+    }
+
+    .toc li.sub-item {
+      padding-left: 14px;
+      font-size: 13px;
+    }
+
+    /* Article Content */
+    main {
+      min-width: 0;
+    }
+
+    h1.article-title {
+      font-family: "Linux Libertine", Georgia, Times, serif;
+      font-weight: normal;
+      font-size: 30px;
+      border-bottom: 1px solid var(--border-color);
+      margin: 0 0 4px 0;
+      padding-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .tip-banner {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid #138808;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    /* Right-side Infobox */
+    .infobox {
+      float: right;
+      width: 295px;
+      margin: 0 0 16px 22px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-infobox);
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .infobox-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .infobox-sub {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .flag-container {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .flag-svg {
+      width: 150px;
+      height: 100px;
+      border: 1px solid var(--border-color);
+      display: inline-block;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .infobox th, .infobox td {
+      text-align: left;
+      padding: 5px 4px;
+      border-top: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .infobox th {
+      width: 44%;
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    h2 {
+      font-family: "Linux Libertine", Georgia, Times, serif;
+      font-weight: normal;
+      font-size: 22px;
+      border-bottom: 1px solid var(--border-color);
+      margin-top: 26px;
+      padding-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .toggle-btn {
+      font-family: sans-serif;
+      font-size: 12px;
+      color: var(--link-color);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* Do You Know Boxes (DAV Textbook Style) */
+    .dyk-box {
+      background-color: var(--bg-dyk);
+      border: 1.5px solid var(--border-dyk);
+      border-left: 5px solid var(--border-dyk);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      clear: left;
+    }
+
+    .dyk-header {
+      font-weight: bold;
+      color: var(--border-dyk);
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    /* Vocabulary Word Styling */
+    .vocab {
+      color: var(--highlight-word);
+      border-bottom: 1.5px dotted var(--highlight-word);
+      cursor: help;
+      font-weight: 500;
+    }
+
+    /* Important Sentence Styling */
+    .imp-sent {
+      border-bottom: 1.5px dashed var(--highlight-sent);
+      cursor: help;
+      transition: background-color 0.2s ease;
+    }
+
+    .imp-sent:hover {
+      background-color: var(--bg-sent-hover);
+    }
+
+    /* Inline Sentence Meanings Mode */
+    .inline-meaning {
+      display: none;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      padding: 7px 11px;
+      background-color: var(--bg-sent-hover);
+      border-left: 3px solid var(--highlight-sent);
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    body.show-all-meanings .inline-meaning {
+      display: block;
+    }
+
+    /* Floating Popup for Word & Sentence Meanings */
+    #meaningPopup {
+      position: fixed;
+      display: none;
+      max-width: 340px;
+      background: var(--tooltip-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      padding: 10px 13px;
+      border-radius: 4px;
+      z-index: 999;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    #meaningPopup .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    #meaningPopup .popup-title {
+      font-weight: bold;
+      font-size: 14.5px;
+    }
+
+    #meaningPopup .popup-tag {
+      font-style: italic;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    sup.cite {
+      font-size: 11px;
+    }
+
+    /* Keywords & Exercises */
+    .keywords-box, .vbq-box, .map-box, .todo-box {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      padding: 12px 15px;
+      margin: 14px 0;
+    }
+
+    .answer-panel {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--bg-dyk);
+      border-left: 3px solid var(--border-dyk);
+      font-size: 13.5px;
+    }
+
+    .references {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .references li:target {
+      background-color: var(--search-mark);
+      color: var(--text-main);
+      padding: 2px 4px;
+    }
+
+    .categories-box {
+      margin-top: 28px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-sidebar);
+      font-size: 13px;
+    }
+
+    mark {
+      background-color: var(--search-mark);
+      color: inherit;
+      padding: 0 2px;
+    }
+
+    @media (max-width: 850px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      aside.toc {
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 12px;
+        max-height: none;
+      }
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 16px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header>
+    <div class="brand">
+      <div class="globe-icon">भा</div>
+      <div>
+        <span class="brand-title">DAV-PEDIA</span>
+        <span class="brand-sub">Class 6 Social Science • Chapter 6</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <input type="text" id="searchInput" placeholder="Search chapter text..." onkeyup="searchArticle()" />
+      <button id="toggleMeaningsBtn" onclick="toggleAllMeanings()">Show All Sentence Meanings</button>
+      <button onclick="toggleDarkMode()">Toggle Theme</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left Sidebar Table of Contents -->
+    <aside class="toc">
+      <div class="toc-title">Contents</div>
+      <ul>
+        <li><a href="#intro">Top (Introduction)</a></li>
+        <li><a href="#location">1. India's Location on the Globe</a></li>
+        <li><a href="#neighbours">2. Our Neighbours</a></li>
+        <li><a href="#extent">3. India's Extent</a></li>
+        <li><a href="#smiling-face">4. The Smiling Face of Our Country</a></li>
+        <li class="sub-item"><a href="#northern-mountains">4.1 The Northern Mountains</a></li>
+        <li class="sub-item"><a href="#northern-plains">4.2 The Northern Plains</a></li>
+        <li class="sub-item"><a href="#desert">4.3 The Desert</a></li>
+        <li class="sub-item"><a href="#plateau">4.4 The Great Plateau</a></li>
+        <li class="sub-item"><a href="#coastal-plains">4.5 The Coastal Plains</a></li>
+        <li class="sub-item"><a href="#islands">4.6 The Islands</a></li>
+        <li><a href="#political">5. Political Divisions</a></li>
+        <li><a href="#keywords">6. Keywords</a></li>
+        <li><a href="#exercises">7. Something To Know & Activities</a></li>
+        <li><a href="#references">8. Page References</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Article Area -->
+    <main id="articleBody">
+      <h1 class="article-title" id="intro">India–My Motherland</h1>
+      <div class="tagline">From DAV-Pedia • We and Our World (Class VI, Chapter 6, Pages 48–58)</div>
+
+      <div class="tip-banner">
+        <strong>Interactive Study Guide:</strong>
+        • Click or hover over <span class="vocab" data-word="peninsula">blue dotted words</span> for word meanings.<br />
+        • Click or hover over <span class="imp-sent" data-sent="s1">green dashed important sentences</span> for simple explanations (or click <strong>"Show All Sentence Meanings"</strong> above).
+      </div>
+
+      <!-- Infobox -->
+      <aside class="infobox">
+        <div class="infobox-title">India (Bharat)</div>
+        <div class="infobox-sub"><em>DAV Class 6 SST • Chapter 6 Fact File</em></div>
+        <div class="flag-container">
+          <!-- Accurate SVG National Flag of India -->
+          <svg class="flag-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="National Flag of India">
+            <rect width="900" height="200" y="0" fill="#FF9933"/>
+            <rect width="900" height="200" y="200" fill="#FFFFFF"/>
+            <rect width="900" height="200" y="400" fill="#138808"/>
+            <g transform="translate(450,300)">
+              <circle r="92.5" fill="none" stroke="#000080" stroke-width="11"/>
+              <circle r="16" fill="#000080"/>
+              <g id="spokes" fill="#000080">
+                <polygon points="0,-16 3,-52 0,-88 -3,-52"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(15)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(30)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(45)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(60)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(75)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(90)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(105)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(120)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(135)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(150)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(165)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(180)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(195)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(210)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(225)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(240)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(255)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(270)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(285)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(300)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(315)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(330)"/>
+                <polygon points="0,-16 3,-52 0,-88 -3,-52" transform="rotate(345)"/>
+              </g>
+            </g>
+          </svg>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">National Flag of India</div>
+        </div>
+        <table>
+          <tr><th>Area</th><td>3.28 million sq. km (7th largest)</td></tr>
+          <tr><th>Population (2011)</th><td>More than 1.21 billion (2nd largest)</td></tr>
+          <tr><th>Latitudinal Extent</th><td>8°4' N to 37°6' N</td></tr>
+          <tr><th>Longitudinal Extent</th><td>68°7' E to 97°25' E</td></tr>
+          <tr><th>North–South Extent</th><td>About 3,214 km</td></tr>
+          <tr><th>East–West Extent</th><td>About 2,933 km</td></tr>
+          <tr><th>Standard Meridian</th><td>82°30' E (IST = GMT + 5:30)</td></tr>
+          <tr><th>Land Frontiers</th><td>15,106.7 km</td></tr>
+          <tr><th>Mainland Tip</th><td>Kanyakumari (Cape Comorin)</td></tr>
+          <tr><th>Southernmost Tip</th><td>Indira Point (Nicobar Island, 6°14' N)</td></tr>
+          <tr><th>Divisions (Book)</th><td>29 States &amp; 7 Union Territories</td></tr>
+        </table>
+      </aside>
+
+      <!-- Page 48 Exact Text -->
+      <p>
+        India is our motherland. We also call it <strong>‘Bharat’</strong>. Ours is one of the oldest <span class="vocab" data-word="civilisations">civilisations</span> of the world. India is a vast country with an area of 3.28 million square kilometres. India ranks seventh after Russia, Canada, China, USA, Brazil and Australia. <span class="imp-sent" data-sent="s1">India, Pakistan, Bangladesh, Nepal and Bhutan together form a distinct geographical unit popularly known as the <strong>Indian sub-continent</strong>.</span> <span class="imp-sent" data-sent="s2">It has a very distinctive culture of its own as it is separated from the rest of Asia by a long chain of lofty mountains in the north.</span><sup class="cite"><a href="#p48">[p. 48]</a></sup>
+      </p>
+      <div class="inline-meaning"><strong>Meaning of Important Sentences:</strong> (1) Five neighbouring South Asian countries—India, Pakistan, Bangladesh, Nepal, and Bhutan—form one separate, easily recognizable land region called the Indian sub-continent. (2) Because tall mountains (the Himalayas) block it off from the rest of Asia in the north, this region developed its own unique culture and way of life.</div>
+
+      <p>
+        Independent India, with a population of more than <strong>1.21 billion</strong> in 2011, is the second most populous country in the world after China.<sup class="cite"><a href="#p48">[p. 48]</a></sup>
+      </p>
+      <p>
+        India has remarkable cultural diversities where people follow different languages, religions and traditions. <span class="imp-sent" data-sent="s3">Despite the regional diversities, there is an underlying unity, which is reflected in our common ways of living throughout the country.</span><sup class="cite"><a href="#p48">[p. 48]</a></sup>
+      </p>
+      <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Even though people in different regions speak different languages and follow different customs, all Indians share a deep sense of togetherness and common lifestyle habits that unite the nation.</div>
+
+      <!-- Section 1: INDIA'S LOCATION ON THE GLOBE (Pages 49-50) -->
+      <h2>
+        <span id="location">INDIA'S LOCATION ON THE GLOBE</span>
+        <span class="toggle-btn" onclick="toggleSection('sec1', this)">[hide]</span>
+      </h2>
+      <div id="sec1">
+        <p>
+          India is situated in the Northern Hemisphere as it lies to the north of the Equator. <span class="imp-sent" data-sent="s4">The <strong>Tropic of Cancer</strong> (23½°N) passes through the middle of the country and divides it into almost two equal parts.</span> The area lying in the north of the Tropic of Cancer is called <strong>Sub-tropical India</strong> and the southern area is called <strong>Tropical India</strong>.<sup class="cite"><a href="#p49">[p. 49]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> The imaginary latitude line at 23½° North (the Tropic of Cancer) runs right across the center of India, splitting the country into a northern half (Sub-tropical India) and a southern half (Tropical India).</div>
+
+        <p>
+          Being situated to the east of the Prime Meridian, India lies in the Eastern Hemisphere. It is bounded by the Indian Ocean in the south, the Arabian Sea in the west and the Bay of Bengal in the east.<sup class="cite"><a href="#p49">[p. 49]</a></sup>
+        </p>
+        <p>
+          <span class="imp-sent" data-sent="s5">The Indian <span class="vocab" data-word="peninsula">peninsula</span> lies to the south of Asia and occupies central location at the head of the Indian Ocean.</span> Towards the west of India, across the Arabian Sea, lie the Arab countries around the Persian Gulf and the east African countries.<sup class="cite"><a href="#p49">[p. 49]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> The southern triangular part of India juts out into the sea right at the top-center of the Indian Ocean, giving India a central position for sea trade between East Asia, Africa, and Europe.</div>
+
+        <!-- Exact Do You Know Box 1 (Page 50) -->
+        <div class="dyk-box">
+          <div class="dyk-header">Do You Know?</div>
+          In 1869 the opening of the Suez Canal in Egypt has reduced the distance between Europe and India by 7000 km. It connects the Mediterranean Sea with Red Sea through the Gulf of Suez.<sup class="cite"><a href="#p50">[p. 50]</a></sup>
+        </div>
+
+        <p>
+          Towards the east of India, across the Bay of Bengal, the south-east Asian countries, such as Malaysia, Indonesia, etc., are located.<sup class="cite"><a href="#p50">[p. 50]</a></sup>
+        </p>
+        <p>
+          <span class="imp-sent" data-sent="s6">In ancient times, India was a great naval power. India has its trade relations with the countries lying to its west as well as to the east. Hence, the ocean is named as the <strong>Indian ocean</strong>.</span><sup class="cite"><a href="#p50">[p. 50]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Because India had strong ships in ancient times and traded heavily with both western and eastern countries across this water body, the entire ocean was named the Indian Ocean after India.</div>
+      </div>
+
+      <!-- Section 2: OUR NEIGHBOURS (Page 50) -->
+      <h2>
+        <span id="neighbours">OUR NEIGHBOURS</span>
+        <span class="toggle-btn" onclick="toggleSection('sec2', this)">[hide]</span>
+      </h2>
+      <div id="sec2">
+        <p>
+          India has 15,106.7 km of <span class="vocab" data-word="frontiers">land frontiers</span>. India shares its borders with Pakistan and Afghanistan in the north-west, China, Nepal and Bhutan in the north.<sup class="cite"><a href="#p50">[p. 50]</a></sup>
+        </p>
+        <p>
+          <span class="imp-sent" data-sent="s7">Bangladesh, in the east, is surrounded by Indian borders on three sides.</span> Myanmar shares its boundary with Indian states in the north-east. Sri Lanka and Maldives are located to the south of India. <span class="imp-sent" data-sent="s8">Sri Lanka is separated from India by Palk <span class="vocab" data-word="strait">Strait</span> and Gulf of Mannar.</span><sup class="cite"><a href="#p50">[p. 50]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentences:</strong> (1) On a map, India wraps around Bangladesh from the west, north, and east, leaving only Bangladesh's southern side open to the Bay of Bengal. (2) Sri Lanka is an island nation separated from southern India by two narrow stretches of sea water called the Palk Strait and the Gulf of Mannar.</div>
+      </div>
+
+      <!-- Section 3: INDIA'S EXTENT (Page 51) -->
+      <h2>
+        <span id="extent">INDIA'S EXTENT</span>
+        <span class="toggle-btn" onclick="toggleSection('sec3', this)">[hide]</span>
+      </h2>
+      <div id="sec3">
+        <p>
+          India is a vast country. Its main land extends between 8°4' N and 37°6' N latitudes. The north-south extent of the mainland of India is about 3214 km, located at 6°14' N latitude. The longitudinal extent of India is between 68°7' E and 97°25' E. Thus, its longitudinal extent is 29°. The east-west extent of the country is about 2933 km.<sup class="cite"><a href="#p51">[p. 51]</a></sup>
+        </p>
+        <p>
+          <span class="imp-sent" data-sent="s9">The southernmost tip of the mainland of India is <strong>Kanyakumari</strong> (also known as Cape Comorin). Andaman and Nicobar Island group lies in the Bay of Bengal, and Lakshadweep islands lie in the Arabian sea. They form parts of Indian Union. <strong>Indira Point</strong> is the southernmost tip of the Indian Territory that lies in Nicobar Island.</span><sup class="cite"><a href="#p51">[p. 51]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> On the connected main landmass of India, the lowest southern tip is Kanyakumari; however, if we include India's islands, the true southernmost point of the entire country is Indira Point in the Andaman and Nicobar Islands.</div>
+
+        <p>
+          <span class="imp-sent" data-sent="s10">The sun rises in Arunachal Pradesh, the easternmost point of India. It rises in Gujarat in the west after about two hours. You have already learnt that the difference of time per degree of longitude is four minutes. Each longitude has its own local time. India has selected <strong>82°30'E</strong> longitude as the <strong>Standard Meridian</strong> of India and its local time is the <strong>Indian Standard Time</strong> for the whole country. It is followed all over the country and is five and half hours ahead of the Greenwich Mean Time (GMT).</span><sup class="cite"><a href="#p51">[p. 51]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Because India spans nearly 30° from east to west (30 × 4 minutes = 120 minutes), sunrise happens two hours earlier in Arunachal Pradesh than in Gujarat. To prevent confusion from having different clock times across states, all of India follows one single clock time based on the central 82°30'E longitude.</div>
+
+        <p>
+          From Jammu &amp; Kashmir to Kanyakumari, India experiences a wide variety of climatic conditions, natural vegetation, soils, etc.<sup class="cite"><a href="#p51">[p. 51]</a></sup>
+        </p>
+
+        <!-- Exact Do You Know Box 2 (Page 51) -->
+        <div class="dyk-box">
+          <div class="dyk-header">Do You Know?</div>
+          A large part of the Indira Point got submerged in the Tsunami of 2004. Now the sea is gradually retreating back to its original place.<sup class="cite"><a href="#p51">[p. 51]</a></sup>
+        </div>
+      </div>
+
+      <!-- Section 4: THE SMILING FACE OF OUR COUNTRY (Pages 52-54) -->
+      <h2>
+        <span id="smiling-face">THE SMILING FACE OF OUR COUNTRY</span>
+        <span class="toggle-btn" onclick="toggleSection('sec4', this)">[hide]</span>
+      </h2>
+      <div id="sec4">
+        <p>
+          The surface of India has diversity in landforms or <span class="vocab" data-word="relief">relief features</span>. The land features are divided as the Northern Mountains, the Northern Plains, the Plateau, the Coastal Plains and the Islands.<sup class="cite"><a href="#p52">[p. 52]</a></sup>
+        </p>
+
+        <h3 id="northern-mountains">The Northern Mountains</h3>
+        <p>
+          These mountains are seen along the northern border of India from Jammu and Kashmir to Arunachal Pradesh. <span class="imp-sent" data-sent="s11">They are called <strong>young mountains</strong> because they were formed in the latest geological period.</span> There are several mountain ranges, such as Karakoram, Ladakh, Zaskar and the Himalayas.<sup class="cite"><a href="#p52">[p. 52]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> In Earth's geological timeline, the Himalayas were formed much more recently than older mountain ranges like the Aravallis, which is why geographers call them "young" mountains.</div>
+
+        <p>
+          The K2 peak, which is the world's second highest peak, lies in the Karakoram range. There are many big glaciers here. <strong>Siachin glacier</strong>, the largest glacier in India, lies here.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+        <p>
+          The Himalayas extend in an arch shape from the north-west to the north-east along the border up to a length of about 2500 km. There are three parallel ranges distinct from each other.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+
+        <!-- Exact Do You Know Box 3 (Page 53) -->
+        <div class="dyk-box">
+          <div class="dyk-header">Do You Know?</div>
+          Glacier is extremely slow moving river of ice.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </div>
+
+        <p>
+          <span class="imp-sent" data-sent="s12">Himalayas means the <strong>‘Abode of Snow’</strong>. The northernmost range of the Himalayas is called the <strong>Great Himalayas</strong> or <strong>Himadri</strong>.</span> It has world's highest peak and permanent snow-covered areas. Mount Everest (8850 m), the highest peak of the world, lies in this range. Second range of the Himalayas is the <strong>Middle Himalaya</strong> or <strong>Himachal range</strong>. It is famous for hill stations like Shimla, Mussoorie, Nanital, Darjeeling, etc. The southernmost range is the <strong>Shivalik range</strong>. It is famous for valleys known as <strong>‘duns’</strong>. For example, Dehradun, Patli dun, Kotli dun. Purvanchal is the eastward extension of the mountain.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> The word "Himalaya" literally means "home of snow" (<em>Hima</em> = snow, <em>Alaya</em> = home). Its highest northernmost wall is called Himadri because it stays covered in snow all year round.</div>
+
+        <h3 id="northern-plains">The Northern Plains</h3>
+        <p>
+          To the south of the Shivalik range, the <strong>Great Northern Plains</strong> extend from Punjab to Assam. <span class="imp-sent" data-sent="s13">They are made of fine <span class="vocab" data-word="silt">silt</span> brought down by the rivers from the Himalayas in the north and the plateau in the south.</span> This is a low-lying flat and uniform land. It has been formed by the Ganga and the Brahmaputra rivers and their several tributaries.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Over thousands of years, rivers flowing down from the Himalayas carried fertile mud, sand, and soil (silt) and spread it across northern India, creating flat, rich farmland.</div>
+
+        <!-- Exact Do You Know Box 4 (Page 53) -->
+        <div class="dyk-box">
+          <div class="dyk-header">Do You Know?</div>
+          The rivers which join a major river are called Tributaries.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </div>
+
+        <p>
+          River Satluj is the longest tributary of the <strong>Indus system</strong>. <strong>Ganga basin</strong> is the largest basin of India and Yamuna river is its longest tributary which joins it at Allahabad, known as <strong>‘Sangam’</strong>.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+        <p>
+          <span class="imp-sent" data-sent="s14">Ganga and Brahmaputra rivers form a great <span class="vocab" data-word="delta">delta</span> – the biggest in the world, before falling into the Bay of Bengal. This delta has a triangular shape. It is a low-lying area where the major rivers are split into several channels. This delta region near the sea is called <strong>Sundarbans</strong>.</span><sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Just before entering the Bay of Bengal, the Ganga and Brahmaputra rivers slow down, drop their mud, and split into many smaller streams forming a giant triangle-shaped wetland called the Sundarbans—the largest river delta on Earth.</div>
+
+        <p>
+          <span class="imp-sent" data-sent="s15">The Northern Plains have all ideal conditions to attract human settlements. They are the biggest producers of food grains. Therefore, this plain is densely populated.</span><sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Because the Northern Plains have flat land for building houses/roads, plenty of river water, and very fertile soil for growing crops, a huge number of people live here closely together.</div>
+
+        <h3 id="desert">The Desert</h3>
+        <p>
+          The Thar Desert, a rocky and sandy area, covers a large part of Rajasthan to the west of the Aravalli Mountain Range. It is an <span class="vocab" data-word="arid">arid</span> land with a very high temperature and little annual rainfall. The desert has scanty natural vegetation, such as cactus and acacia.<sup class="cite"><a href="#p53">[p. 53]</a></sup>
+        </p>
+
+        <h3 id="plateau">The Great Plateau</h3>
+        <p>
+          When we move towards south from the Great Plains, there is a triangular landmass. It is known as the <strong>Great Peninsular Plateau</strong>. Its northern part is known as the <strong>Central Highlands</strong>. It comprises of the Aravalli mountains, the Vindhya mountains and several small plateaus extending from west to east. Narmada and Tapi rivers, lying to the south of Vindhyas flow westward into the Arabian Sea. The southern part of the plateau is called the <strong>Deccan Plateau</strong>. It is triangular in shape. The Western Ghats run along the coast of the Arabian Sea. The Eastern Ghats run along the coast of the Bay of Bengal. These mountains are cut by rivers at several places. The entire plateau region is rich in minerals.<sup class="cite"><a href="#p53">[pp. 53–54]</a></sup>
+        </p>
+
+        <h3 id="coastal-plains">The Coastal Plains</h3>
+        <p>
+          <span class="imp-sent" data-sent="s16">The Eastern Coastal Plains are broader. The rivers, such as Mahanadi, Godavari, Krishna and Kaveri form deltas at their mouths before falling into the Bay of Bengal. Thus, Coastal Plains are very fertile and densely populated.</span> The northern part of this plain is referred as the <strong>Northern Circars</strong> while the southern part as the <strong>Coromandel Coast</strong>. <span class="imp-sent" data-sent="s17">The Western Coastal Plain along the Arabian Sea is narrow, uneven and rocky. Small rivers rising from the Western Ghats flow swiftly into the sea. Some of them form <span class="vocab" data-word="estuary">estuaries</span>.</span> The northern part of this plain is called the <strong>Konkan</strong> while the southern part is the <strong>Malabar Coast</strong>.<sup class="cite"><a href="#p54">[p. 54]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentences:</strong> (1) On India's east coast, wide flat land lets big rivers slow down and deposit fertile silt to form deltas, supporting farming and large populations. (2) On India's west coast, the land between the Western Ghats and the Arabian Sea is thin and rocky, so fast-flowing rivers rush straight into the ocean without forming deltas, creating estuaries instead.</div>
+
+        <h3 id="islands">The Islands</h3>
+        <p>
+          The <strong>Andaman and Nicobar islands</strong> extending in north-south direction, lie in the Bay of Bengal. They are the upper parts of the submerged hills. They are large in size. Some of them are of volcanic origin. The <strong>Lakshadweep Islands</strong> are located off the coast of Kerala in the Arabian Sea. They are very small in size. They have been formed by the <strong><span class="vocab" data-word="coral-polyps">Coral Polyps</span></strong>.<sup class="cite"><a href="#p54">[p. 54]</a></sup>
+        </p>
+        <p>
+          <span class="imp-sent" data-sent="s18">The varied landforms of India are complementary to each other. The northern mountains are the major source of water and form a long wall along the northern borders. The Northern Plains provide food to the large population of India, and the Plateau is rich in minerals.</span><sup class="cite"><a href="#p54">[p. 54]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Every physical region of India helps complete the country's needs: the mountains give water and protection, the plains grow food, and the plateau supplies minerals for industries.</div>
+      </div>
+
+      <!-- Section 5: POLITICAL DIVISIONS (Page 54) -->
+      <h2>
+        <span id="political">POLITICAL DIVISIONS</span>
+        <span class="toggle-btn" onclick="toggleSection('sec5', this)">[hide]</span>
+      </h2>
+      <div id="sec5">
+        <p>
+          India, being a vast country, has been divided into 29 States and 7 Union Territories. Telangana is the 29th and youngest state of India, formed on the June 2, 2014. The States of India have been organised mainly on the basis of the languages. Look at the political map of India given on the next page and make a list of the States and Union Territories and their capitals.<sup class="cite"><a href="#p54">[p. 54]</a></sup>
+        </p>
+        <p>
+          India is a fast developing nation. The people of India have the spirit of tolerance and brotherhood. <span class="imp-sent" data-sent="s19">The partially enclosed character of India has helped in strengthening the unity in diversity.</span> India is the largest democracy of the world.<sup class="cite"><a href="#p54">[p. 54]</a></sup>
+        </p>
+        <div class="inline-meaning"><strong>Meaning of Important Sentence:</strong> Because India is naturally bordered by high mountains in the north and oceans on the other three sides, people living inside this protected geography interacted closely over centuries and developed a strong sense of unity despite their differences.</div>
+
+        <!-- Exact Do You Know Box 5 (Page 54) -->
+        <div class="dyk-box">
+          <div class="dyk-header">Do You Know?</div>
+          Rajasthan is the largest state and Goa is the smallest state of India.<sup class="cite"><a href="#p54">[p. 54]</a></sup>
+        </div>
+      </div>
+
+      <!-- Section 6: KEYWORDS (Page 55) -->
+      <h2>
+        <span id="keywords">Keywords (Page 55)</span>
+        <span class="toggle-btn" onclick="toggleSection('sec6', this)">[hide]</span>
+      </h2>
+      <div id="sec6">
+        <div class="keywords-box">
+          <ul>
+            <li><strong>coral polyps:</strong> they are micro-organism attached to the rocks that flourish in shallow and warm water.<sup class="cite"><a href="#p55">[p. 55]</a></sup></li>
+            <li><strong>estuary:</strong> it is a place where river joins sea without depositing sediments at its mouth.<sup class="cite"><a href="#p55">[p. 55]</a></sup></li>
+            <li><strong>peninsula:</strong> a large land surrounded by water from three sides.<sup class="cite"><a href="#p55">[p. 55]</a></sup></li>
+            <li><strong>strait:</strong> it is a narrow passage of water connecting two large water bodies or seas.<sup class="cite"><a href="#p55">[p. 55]</a></sup></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 7: SOMETHING TO KNOW & ACTIVITIES (Pages 56-58) -->
+      <h2>
+        <span id="exercises">Something To Know &amp; Activities (Pages 56–58)</span>
+        <span class="toggle-btn" onclick="toggleSection('sec7', this)">[hide]</span>
+      </h2>
+      <div id="sec7">
+        <h3>A. Tick (✓) the correct option.</h3>
+        <ol>
+          <li>The southernmost tip of the mainland of India is–<br />(a) Kanyakumari &nbsp;&nbsp; (b) Indira Point &nbsp;&nbsp; (c) Palk Strait &nbsp;&nbsp; (d) Barren island</li>
+          <li>Which of the following is the largest glacier in India?<br />(a) Pindari &nbsp;&nbsp; (b) Baltoro &nbsp;&nbsp; (c) Siachin &nbsp;&nbsp; (d) Gangotri</li>
+          <li>Which is the highest range of the Himalayas?<br />(a) Himadri &nbsp;&nbsp; (b) Zaskar &nbsp;&nbsp; (c) Himachal &nbsp;&nbsp; (d) Shivalik</li>
+          <li>The Thar desert lies to the west of–<br />(a) Vindhya hills &nbsp;&nbsp; (b) Nilgiri hills &nbsp;&nbsp; (c) Aravalli hills &nbsp;&nbsp; (d) Satpura hills</li>
+          <li>Which river flows westwards into the Arabian sea?<br />(a) Kaveri &nbsp;&nbsp; (b) Narmada &nbsp;&nbsp; (c) Mahanadi &nbsp;&nbsp; (d) Godavari</li>
+        </ol>
+        <button onclick="toggleAnswers('ansA')">Show / Hide Answers for A</button>
+        <div id="ansA" class="answer-panel">
+          <strong>Answers (A):</strong> 1. (a) Kanyakumari &nbsp;|&nbsp; 2. (c) Siachin &nbsp;|&nbsp; 3. (a) Himadri &nbsp;|&nbsp; 4. (c) Aravalli hills &nbsp;|&nbsp; 5. (b) Narmada
+        </div>
+
+        <h3>B. Fill in the blanks.</h3>
+        <ol>
+          <li>The area lying in the north of Tropic of Cancer is called ______________.</li>
+          <li>An ocean named after India is the ______________.</li>
+          <li>Indira Point is located at ______________ latitude.</li>
+          <li>______________ is the second highest peak of the world and lies in ______________ range.</li>
+          <li>______________ is the major tributary of Indus river.</li>
+        </ol>
+        <button onclick="toggleAnswers('ansB')">Show / Hide Answers for B</button>
+        <div id="ansB" class="answer-panel">
+          <strong>Answers (B):</strong> 1. Sub-tropical India &nbsp;|&nbsp; 2. Indian Ocean &nbsp;|&nbsp; 3. 6°14' N &nbsp;|&nbsp; 4. K2, Karakoram &nbsp;|&nbsp; 5. River Satluj
+        </div>
+
+        <h3>C. Match the following:</h3>
+        <ul>
+          <li>1. The highest peak of the Himalayas — <em>a. Yamuna</em></li>
+          <li>2. The longest tributary of River Ganga — <em>b. Indira Point</em></li>
+          <li>3. Southernmost tip of Indian Territory — <em>c. Shivalik</em></li>
+          <li>4. Coastal strip along the Tamil Nadu — <em>d. Mount Everest</em></li>
+          <li>5. Range famous for ‘duns’ — <em>e. Coromandel</em></li>
+        </ul>
+        <button onclick="toggleAnswers('ansC')">Show / Hide Answers for C</button>
+        <div id="ansC" class="answer-panel">
+          <strong>Answers (C):</strong> 1 → d (Mount Everest) &nbsp;|&nbsp; 2 → a (Yamuna) &nbsp;|&nbsp; 3 → b (Indira Point) &nbsp;|&nbsp; 4 → e (Coromandel) &nbsp;|&nbsp; 5 → c (Shivalik)
+        </div>
+
+        <h3>D. Answer the following questions in brief.</h3>
+        <ol>
+          <li>What is the area and size of India in respect to the world?</li>
+          <li>Which countries form Indian sub-continent? Why is it called so?</li>
+          <li>What is the latitudinal and longitudinal extent of India?</li>
+          <li>Name the three major rivers which form the Great Northern Plains of India.</li>
+          <li>Name the newly formed 29th state of India. When was it formed?</li>
+        </ol>
+
+        <h3>E. Answer the following questions.</h3>
+        <ol>
+          <li>State any four main features of the Himalayan mountains.</li>
+          <li>Where is Sundarban delta? How is it formed? What makes it special in the world?</li>
+          <li>Describe the Peninsular plateau of India.</li>
+          <li>How do the Eastern coastal plains differ from the Western coastal plains?</li>
+          <li>Distinguish between Andaman and Nicobar Islands and the Lakshadweep Islands.</li>
+        </ol>
+
+        <div class="vbq-box">
+          <h3>Value Based Question (Page 57)</h3>
+          <p>
+            The Indian Ocean provides major sea links connecting the Middle East, Africa and East Asia with Europe and the Americas. The most important trade routes of the world pass through this region. It carries a heavy traffic of petroleum and petroleum products from the oil-field of the Persian Gulf and Indonesia. India is one of very few countries in the world to have developed the technology to extract minerals from the deep sea bed. Fishing is of great importance to the bordering countries for domestic consumption and export.
+          </p>
+          <p><strong>In which five ways is the strategic location of India at the head of Indian Ocean important for us?</strong></p>
+        </div>
+
+        <div class="map-box">
+          <h3>Map Skill (Page 58)</h3>
+          <p>On the outline map of India, locate and label the following:</p>
+          <ul>
+            <li>(a) Rivers — Ganga, Kaveri and Tapi.</li>
+            <li>(b) Andaman and Nicobar Islands, and Lakshadweep.</li>
+            <li>(c) Standard Meridian of India, Tropic of Cancer.</li>
+            <li>(d) Mountains — The Karakoram range, Aravalli and Western Ghats.</li>
+          </ul>
+        </div>
+
+        <div class="todo-box">
+          <h3>Something To Do (Page 58)</h3>
+          <ol>
+            <li>Use modeling clay, Plaster of Paris (POP), beads, paper, etc., to make a physical map of India on ground or on a board showing physical features like mountains, hills, rivers, lakes, plateaus, plains, etc. Preferably this exercise may be done in a group under the guidance of your teacher or the craft-teacher.</li>
+            <li>On a chart paper, prepare a physical map of India showing various relief features using different colours.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Section 8: PAGE REFERENCES -->
+      <h2>
+        <span id="references">Page References (DAV Class 6 SST)</span>
+        <span class="toggle-btn" onclick="toggleSection('sec8', this)">[hide]</span>
+      </h2>
+      <div id="sec8">
+        <ol class="references">
+          <li id="p48">Page 48: Chapter 6 Introduction &amp; "Countries larger than India" world map.</li>
+          <li id="p49">Page 49: "India's Location on the Globe", Location on Globe &amp; International routes maps.</li>
+          <li id="p50">Page 50: "Do You Know?" (Suez Canal), "Our Neighbours" &amp; India's Neighbouring Countries map.</li>
+          <li id="p51">Page 51: "India's Extent", Extent map &amp; "Do You Know?" (Indira Point &amp; Tsunami of 2004).</li>
+          <li id="p52">Page 52: "The Smiling Face of Our Country" — The Northern Mountains &amp; India-Physical Divisions map.</li>
+          <li id="p53">Page 53: "Do You Know?" (Glacier &amp; Tributaries), The Northern Plains, The Desert &amp; The Great Plateau.</li>
+          <li id="p54">Page 54: The Coastal Plains, The Islands, Political Divisions &amp; "Do You Know?" (Rajasthan &amp; Goa).</li>
+          <li id="p55">Page 55: India (Political) Map &amp; Keywords (coral polyps, estuary, peninsula, strait).</li>
+        </ol>
+      </div>
+
+      <div class="categories-box">
+        <strong>Categories:</strong>
+        <a href="#intro">DAV Class 6 Social Science</a> |
+        <a href="#location">Geography of India</a> |
+        <a href="#smiling-face">Physical Divisions of India</a> |
+        <a href="#political">Political Divisions</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Word & Sentence Meaning Popup -->
+  <div id="meaningPopup">
+    <div class="popup-header">
+      <span class="popup-title" id="popupTitle">Word</span>
+      <span class="popup-tag" id="popupTag">Keyword</span>
+    </div>
+    <div id="popupDef">Definition goes here.</div>
+  </div>
+
+  <script>
+    // 1. Textbook Keywords & Vocabulary Dictionary
+    const dictionary = {
+      "coral-polyps": {
+        title: "Coral Polyps",
+        tag: "Book Keyword (p. 55)",
+        def: "They are micro-organism attached to the rocks that flourish in shallow and warm water."
+      },
+      estuary: {
+        title: "Estuary",
+        tag: "Book Keyword (p. 55)",
+        def: "It is a place where river joins sea without depositing sediments at its mouth."
+      },
+      peninsula: {
+        title: "Peninsula",
+        tag: "Book Keyword (p. 55)",
+        def: "A large land surrounded by water from three sides."
+      },
+      strait: {
+        title: "Strait",
+        tag: "Book Keyword (p. 55)",
+        def: "It is a narrow passage of water connecting two large water bodies or seas."
+      },
+      civilisations: {
+        title: "Civilisations",
+        tag: "Vocabulary (p. 48)",
+        def: "Advanced human societies with developed culture, cities, governance, and way of life."
+      },
+      frontiers: {
+        title: "Land Frontiers",
+        tag: "Vocabulary (p. 50)",
+        def: "The land borders separating one country from its neighbouring countries."
+      },
+      relief: {
+        title: "Relief Features",
+        tag: "Vocabulary (p. 52)",
+        def: "The natural physical shapes and heights of the Earth's surface, such as mountains, plains, and plateaus."
+      },
+      silt: {
+        title: "Silt",
+        tag: "Vocabulary (p. 53)",
+        def: "Fine sand, clay, and fertile soil carried by flowing river water and deposited on plains."
+      },
+      delta: {
+        title: "Delta",
+        tag: "Vocabulary (p. 53)",
+        def: "A triangular low-lying land formed at the mouth of a river where it splits into channels and deposits silt before entering the sea."
+      },
+      arid: {
+        title: "Arid",
+        tag: "Vocabulary (p. 53)",
+        def: "Extremely dry land having very little rainfall and scarce vegetation."
+      }
+    };
+
+    // 2. Meanings of Important Sentences from Chapter 6
+    const sentenceMeanings = {
+      s1: "Five neighbouring South Asian countries—India, Pakistan, Bangladesh, Nepal, and Bhutan—form one separate, easily recognizable land region called the Indian sub-continent.",
+      s2: "Because tall mountains (the Himalayas) block it off from the rest of Asia in the north, this region developed its own unique culture and way of life.",
+      s3: "Even though people in different regions speak different languages and follow different customs, all Indians share a deep sense of togetherness and common lifestyle habits that unite the nation.",
+      s4: "The imaginary latitude line at 23½° North (the Tropic of Cancer) runs right across the center of India, splitting the country into a northern half (Sub-tropical India) and a southern half (Tropical India).",
+      s5: "The southern triangular part of India juts out into the sea right at the top-center of the Indian Ocean, giving India a central position for sea trade between East Asia, Africa, and Europe.",
+      s6: "Because India had strong ships in ancient times and traded heavily with both western and eastern countries across this water body, the entire ocean was named the Indian Ocean after India.",
+      s7: "On a map, India wraps around Bangladesh from the west, north, and east, leaving only Bangladesh's southern side open to the Bay of Bengal.",
+      s8: "Sri Lanka is an island nation separated from southern India by two narrow stretches of sea water called the Palk Strait and the Gulf of Mannar.",
+      s9: "On the connected main landmass of India, the lowest southern tip is Kanyakumari; however, if we include India's islands, the true southernmost point of the entire country is Indira Point in the Andaman and Nicobar Islands.",
+      s10: "Because India spans nearly 30° from east to west (30 × 4 minutes = 120 minutes), sunrise happens two hours earlier in Arunachal Pradesh than in Gujarat. To prevent confusion from having different clock times across states, all of India follows one single clock time based on the central 82°30'E longitude.",
+      s11: "In Earth's geological timeline, the Himalayas were formed much more recently than older mountain ranges like the Aravallis, which is why geographers call them 'young' mountains.",
+      s12: "The word 'Himalaya' literally means 'home of snow' (Hima = snow, Alaya = home). Its highest northernmost wall is called Himadri because it stays covered in snow all year round.",
+      s13: "Over thousands of years, rivers flowing down from the Himalayas carried fertile mud, sand, and soil (silt) and spread it across northern India, creating flat, rich farmland.",
+      s14: "Just before entering the Bay of Bengal, the Ganga and Brahmaputra rivers slow down, drop their mud, and split into many smaller streams forming a giant triangle-shaped wetland called the Sundarbans—the largest river delta on Earth.",
+      s15: "Because the Northern Plains have flat land for building houses/roads, plenty of river water, and very fertile soil for growing crops, a huge number of people live here closely together.",
+      s16: "On India's east coast, wide flat land lets big rivers slow down and deposit fertile silt to form deltas, supporting farming and large populations.",
+      s17: "On India's west coast, the land between the Western Ghats and the Arabian Sea is thin and rocky, so fast-flowing rivers rush straight into the ocean without forming deltas, creating estuaries instead.",
+      s18: "Every physical region of India helps complete the country's needs: the mountains give water and protection, the plains grow food, and the plateau supplies minerals for industries.",
+      s19: "Because India is naturally bordered by high mountains in the north and oceans on the other three sides, people living inside this protected geography interacted closely over centuries and developed a strong sense of unity despite their differences."
+    };
+
+    const popup = document.getElementById("meaningPopup");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupTag = document.getElementById("popupTag");
+    const popupDef = document.getElementById("popupDef");
+
+    function positionPopup(el) {
+      const rect = el.getBoundingClientRect();
+      let left = rect.left;
+      let top = rect.bottom + 8;
+
+      if (left + 350 > window.innerWidth) {
+        left = window.innerWidth - 360;
+      }
+      if (top + 130 > window.innerHeight) {
+        top = Math.max(10, rect.top - 120);
+      }
+      popup.style.left = Math.max(10, left) + "px";
+      popup.style.top = top + "px";
+    }
+
+    function bindInteractiveTooltips() {
+      // Word Meanings
+      document.querySelectorAll(".vocab").forEach((el) => {
+        const showWord = (e) => {
+          e.stopPropagation();
+          const entry = dictionary[el.getAttribute("data-word")];
+          if (!entry) return;
+          popupTitle.textContent = entry.title;
+          popupTag.textContent = entry.tag;
+          popupDef.textContent = entry.def;
+          popup.style.display = "block";
+          positionPopup(el);
+        };
+        el.addEventListener("mouseenter", showWord);
+        el.addEventListener("click", showWord);
+      });
+
+      // Important Sentence Meanings
+      document.querySelectorAll(".imp-sent").forEach((el) => {
+        const showSent = (e) => {
+          if (e.target.classList.contains("vocab")) return;
+          e.stopPropagation();
+          const key = el.getAttribute("data-sent");
+          const meaning = sentenceMeanings[key];
+          if (!meaning) return;
+          popupTitle.textContent = "Sentence Meaning";
+          popupTag.textContent = "Simple Explanation";
+          popupDef.textContent = meaning;
+          popup.style.display = "block";
+          positionPopup(el);
+        };
+        el.addEventListener("mouseenter", showSent);
+        el.addEventListener("click", showSent);
+      });
+    }
+
+    bindInteractiveTooltips();
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("vocab") && !e.target.classList.contains("imp-sent")) {
+        popup.style.display = "none";
+      }
+    });
+
+    // 3. Toggle All Inline Sentence Meanings
+    function toggleAllMeanings() {
+      document.body.classList.toggle("show-all-meanings");
+      const btn = document.getElementById("toggleMeaningsBtn");
+      if (document.body.classList.contains("show-all-meanings")) {
+        btn.textContent = "Hide Inline Sentence Meanings";
+      } else {
+        btn.textContent = "Show All Sentence Meanings";
+      }
+    }
+
+    // 4. Collapsible Sections
+    function toggleSection(sectionId, btn) {
+      const section = document.getElementById(sectionId);
+      if (section.style.display === "none") {
+        section.style.display = "block";
+        btn.textContent = "[hide]";
+      } else {
+        section.style.display = "none";
+        btn.textContent = "[show]";
+      }
+    }
+
+    // 5. Toggle Exercise Answers
+    function toggleAnswers(panelId) {
+      const panel = document.getElementById(panelId);
+      panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+
+    // 6. Dark / Light Theme Switcher
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // 7. Live Search Highlight inside Paragraphs
+    const originalParagraphs = Array.from(document.querySelectorAll("main p")).map((p) => p.innerHTML);
+
+    function searchArticle() {
+      const query = document.getElementById("searchInput").value.trim();
+      const paragraphs = document.querySelectorAll("main p");
+
+      paragraphs.forEach((p, index) => {
+        p.innerHTML = originalParagraphs[index];
+        if (query.length > 1) {
+          const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`(${escaped})(?![^<]*>)`, "gi");
+          p.innerHTML = p.innerHTML.replace(regex, "<mark>$1</mark>");
+        }
+      });
+
+      bindInteractiveTooltips();
+    }
+  </script>
+</body>
+</html>

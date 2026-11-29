@@ -119,7 +119,7 @@ export default function ProductsPage() {
           <div className="flex-1">
             {filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-gray-400">
-                <div className="text-6xl mb-4">🔍</div>
+                <div className="text-6xl mb-4">img src:"https://www.svgrepo.com/show/326806/search-outline.svg"</div>
                 <h3 className="text-xl font-bold text-gray-600 dark:text-gray-400 mb-2">No products found</h3>
                 <p className="text-sm">Try adjusting your filters or search terms</p>
                 <button onClick={() => router.push('/products')}

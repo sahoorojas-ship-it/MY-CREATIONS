@@ -2,36 +2,69 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Canvas Squares</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squares</title>
     <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            margin: 10px;
+        }
+        
         canvas {
-            border: 1px solid #ccc;
+            background-color: #ffffff;
+            border: 2px solid #333;
+         
         }
     </style>
 </head>
 <body>
 
+   
     <canvas id="myCanvas" width="500" height="400"></canvas>
+<script>
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
 
-    <script>
-        // 1. Get the canvas element and its 2D rendering context
-        const canvas = document.getElementById('myCanvas');
-        const ctx = canvas.getContext('2d');
 
-        // 2. Draw two BIG squares (Size: 100x100 pixels)
-        ctx.fillStyle = '#3498db'; // Blue
-        ctx.fillRect(50, 50, 100, 100); // arguments: x, y, width, height
+ctx.strokeStyle = '#000000'; 
+ctx.lineWidth = 4;          
 
-        ctx.fillStyle = '#e74c3c'; // Red
-        ctx.fillRect(200, 50, 100, 100);
 
-        // 3. Draw two SMALL squares (Size: 40x40 pixels)
-        ctx.fillStyle = '#2ecc71'; // Green
-        ctx.fillRect(50, 200, 40, 40);
 
-        ctx.fillStyle = '#f1c40f'; // Yellow
-        ctx.fillRect(200, 200, 40, 40);
-    </script>
+// Big Square 1 (Green)
+ctx.fillStyle = '#33cc33';
+ctx.beginPath();
+ctx.roundRect(50, 50, 120, 120, 20); 
+ctx.fill();
+ctx.stroke(); 
+
+
+ctx.fillStyle = '#ffcc00';
+ctx.beginPath();
+ctx.roundRect(210, 50, 120, 120, 20); 
+ctx.fill();
+ctx.stroke();
+
+
+
+
+ctx.fillStyle = '#ff4d4d';
+ctx.beginPath();
+ctx.roundRect(50, 210, 50, 50, 10); 
+ctx.fill();
+ctx.stroke();
+
+
+ctx.fillStyle = '#4da6ff';
+ctx.beginPath();
+ctx.roundRect(130, 210, 50, 50, 10);
+ctx.fill();
+ctx.stroke();
+</script>
 
 </body>
 </html>

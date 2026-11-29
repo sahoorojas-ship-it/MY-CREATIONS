@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boxes</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      margin: 10px;
+    }
+    canvas {
+      background-color: #ffffff;
+      border: 2px solid #333;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="500" height="400"></canvas>
+  <script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const size = 120;
+    const radius = 20;
+    const gap = 40; // Space between boxes
+
+    // Calculate centered starting coordinates for the 2x2 grid
+    const gridWidth = size * 2 + gap;
+    const gridHeight = size * 2 + gap;
+    const startX = (canvas.width - gridWidth) / 2;   // 110
+    const startY = (canvas.height - gridHeight) / 2; // 60
+
+    const boxes = [
+      { x: startX, y: startY, color: 'red', label: 'Bivans', hueOffset: 0 },
+      { x: startX + size + gap, y: startY, color: 'black', label: 'Prerit', hueOffset: 90 },
+      { x: startX, y: startY + size + gap, color: 'green', label: 'Sevak', hueOffset: 180 },
+      { x: startX + size + gap, y: startY + size + gap, color: 'pink', label: 'Anurag', hueOffset: 270 }
+    ];
+
+    let hue = 0;
+
+    function animate() {
+      // Clear canvas on each frame
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 4;
+      ctx.font = 'bold 33px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      boxes.forEach(box => {
+        // Draw box
+        ctx.fillStyle = box.color;
+        ctx.beginPath();
+        ctx.roundRect(box.x, box.y, size, size, radius);
+        ctx.fill();
+        ctx.stroke();
+
+        // Draw animated rainbow text
+        const currentHue = (hue + box.hueOffset) % 360;
+        ctx.fillStyle = `hsl(${currentHue}, 100%, 75%)`;
+        ctx.fillText(box.label, box.x + size / 2, box.y + size / 2);
+      });
+
+      // Increase hue to shift colors smoothly (higher number = faster)
+      hue = (hue + 2) % 360;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

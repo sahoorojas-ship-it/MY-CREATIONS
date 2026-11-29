@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAV Class 6 SST - Ch 24: Our Urban Government</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f0f2f5;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 15px;
+      color: #222;
+    }
+    h2 {
+      margin: 5px 0 12px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #ffffff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 2px solid #333;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .stat-score { color: #1565c0; }
+    .stat-correct { color: #2e7d32; }
+    .stat-wrong { color: #c62828; }
+
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+      max-width: 600px;
+    }
+    .q-pill {
+      width: 44px;
+      height: 36px;
+      border: 2px solid #333;
+      border-radius: 8px;
+      background-color: #ffffff;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .q-pill.active {
+      outline: 3px solid #1565c0;
+      outline-offset: 2px;
+    }
+    .q-pill.correct {
+      background-color: #2e7d32;
+      color: #ffffff;
+      border-color: #1b5e20;
+    }
+    .q-pill.wrong {
+      background-color: #c62828;
+      color: #ffffff;
+      border-color: #8e0000;
+    }
+
+    #quizArea {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+    }
+    canvas {
+      background-color: #ffffff;
+      border: 2px solid #333;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    #feedback {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+    #explanation {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+      display: none;
+    }
+    #explanation.wrong-box {
+      background-color: #fff3cd;
+      border-left: 5px solid #ff9800;
+      color: #333;
+    }
+    #explanation.correct-box {
+      background-color: #e8f5e9;
+      border-left: 5px solid #2e7d32;
+      color: #1b5e20;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    button.action-btn {
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      background-color: #222;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button.action-btn:hover {
+      background-color: #444;
+    }
+    button.summary-btn {
+      background-color: #1565c0;
+    }
+    button.summary-btn:hover {
+      background-color: #0d47a1;
+    }
+
+    #summaryPanel {
+      display: none;
+      max-width: 600px;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 10px;
+    }
+    #summaryPanel h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #1565c0;
+    }
+    .practice-list {
+      background: #fff8e1;
+      border-left: 5px solid #ffa000;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 12px 0;
+    }
+    .practice-list ul {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    .practice-list li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>DAV Class 6 SST – Chapter 24: Our Urban Government</h2>
+
+  <div class="stats-bar">
+    <span class="stat-score" id="scoreText">Score: 0 / 8</span>
+    <span class="stat-correct" id="correctText">Correct: 0</span>
+    <span class="stat-wrong" id="wrongText">Wrong: 0</span>
+  </div>
+
+  <div class="nav-bar" id="navBar"></div>
+
+  <div id="quizArea">
+    <canvas id="myCanvas" width="600" height="450"></canvas>
+    <div id="feedback">Click a box (a, b, c, or d) to answer!</div>
+    <div id="explanation"></div>
+    <div class="controls">
+      <button class="action-btn" onclick="prevQuestion()">Previous</button>
+      <button class="action-btn" onclick="nextQuestion()">Next Question</button>
+      <button class="action-btn summary-btn" onclick="showSummary()">Finish & View Report</button>
+    </div>
+  </div>
+
+  <div id="summaryPanel">
+    <h3>Quiz Performance Report</h3>
+    <p id="finalStats" style="font-size: 16px; font-weight: bold; text-align: center;"></p>
+    <div id="practiceSection"></div>
+    <div style="text-align: center; margin-top: 16px;">
+      <button class="action-btn summary-btn" onclick="retakeQuiz()">Retake Quiz (Go to Q1)</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    const feedback = document.getElementById('feedback');
+    const explanationBox = document.getElementById('explanation');
+    const navBar = document.getElementById('navBar');
+
+    const questions = [
+      {
+        topic: "Leadership & Office Bearers",
+        q: "1. Who is the Chairperson of a Municipal Corporation?",
+        options: ["Mayor", "Chief Councillor", "Municipal Head", "Commissioner"],
+        correct: 0,
+        correctReason: "The Mayor is elected by the members of the Municipal Corporation and presides over its meetings as Chairperson.",
+        wrongReasons: [
+          "",
+          "Chief Councillor (or President) heads a Municipal Council, whereas a Municipal Corporation is headed by the Mayor.",
+          "'Municipal Head' is not an official post; the elected Chairperson of a Municipal Corporation is called the Mayor.",
+          "The Municipal Commissioner is a government-appointed administrative officer, not the elected Chairperson (Mayor)."
+        ]
+      },
+      {
+        topic: "Types of Urban Local Bodies",
+        q: "2. A Municipal Corporation is also known as:",
+        options: ["Nagar Parishad", "Nagar Nigam", "Nagar Palika", "Nagar Panchayat"],
+        correct: 1,
+        correctReason: "Large cities with a population of over 10 lakh have a Municipal Corporation, which is locally called a Nagar Nigam.",
+        wrongReasons: [
+          "Nagar Parishad refers to a Municipal Council, while a Municipal Corporation is called Nagar Nigam.",
+          "",
+          "Nagar Palika is another name for a Municipal Council in medium-sized towns, not a Municipal Corporation (Nagar Nigam).",
+          "Nagar Panchayat is formed for small towns transitioning from villages, whereas big cities have a Nagar Nigam."
+        ]
+      },
+      {
+        topic: "Types of Urban Local Bodies",
+        q: "3. Semi-urban areas developing into cities have a:",
+        options: ["Municipal Corp.", "Municipal Council", "Nagar Panchayat", "Gram Panchayat"],
+        correct: 2,
+        correctReason: "A Nagar Panchayat governs transitional areas that are changing from rural villages into urban towns.",
+        wrongReasons: [
+          "A Municipal Corporation is only set up in very large cities with a population of over 10 lakh.",
+          "A Municipal Council is formed for established towns with a population between 20,000 and 10 lakh.",
+          "",
+          "A Gram Panchayat governs rural villages, whereas transitional semi-urban areas are governed by a Nagar Panchayat."
+        ]
+      },
+      {
+        topic: "Types of Urban Local Bodies",
+        q: "4. Cities with 20,000 to 10 lakh population have a:",
+        options: ["Municipal Council", "Nagar Nigam", "Nagar Panchayat", "Zila Parishad"],
+        correct: 0,
+        correctReason: "A Municipal Council (Nagar Palika / Nagar Parishad) is established in towns and cities with a population between 20,000 and 10 lakh.",
+        wrongReasons: [
+          "",
+          "Nagar Nigam (Municipal Corporation) is for large cities with more than 10 lakh people.",
+          "Nagar Panchayat is meant for smaller transitional areas, not cities with 20,000 to 10 lakh population.",
+          "Zila Parishad is the top tier of rural Panchayati Raj at the district level, not an urban body."
+        ]
+      },
+      {
+        topic: "Elections & Eligibility",
+        q: "5. Minimum age to contest Municipal Council elections:",
+        options: ["18 years", "25 years", "30 years", "21 years"],
+        correct: 3,
+        correctReason: "Any Indian citizen who is at least 21 years old and registered as a voter in the city can contest municipal elections.",
+        wrongReasons: [
+          "18 years is the minimum age to vote in elections, but a candidate must be at least 21 years old to contest.",
+          "25 years is the minimum age to contest Lok Sabha or State Assembly elections; for urban local bodies, it is 21 years.",
+          "30 years is the minimum age for Rajya Sabha membership, whereas Municipal Council elections require 21 years.",
+          ""
+        ]
+      },
+      {
+        topic: "Leadership & Office Bearers",
+        q: "6. Who is the Chief Executive Officer of a Municipal Corp.?",
+        options: ["Mayor", "Deputy Mayor", "Municipal Commissioner", "Ward Councillor"],
+        correct: 2,
+        correctReason: "The Municipal Commissioner is an IAS officer appointed by the State Government to implement the decisions of the Municipal Corporation.",
+        wrongReasons: [
+          "The Mayor is the elected political head who chairs meetings, while the Municipal Commissioner executes the decisions.",
+          "The Deputy Mayor assists the Mayor and acts in their absence, rather than serving as Chief Executive Officer.",
+          "",
+          "A Ward Councillor is an elected representative of a single ward, not the Chief Executive Officer of the whole city."
+        ]
+      },
+      {
+        topic: "Elections & Eligibility",
+        q: "7. For municipal elections, a city is divided into small units called:",
+        options: ["Blocks", "Districts", "Panchayats", "Wards"],
+        correct: 3,
+        correctReason: "Cities are divided into smaller electoral areas called Wards, and voters in each ward elect one Ward Councillor.",
+        wrongReasons: [
+          "Blocks are administrative subdivisions used in rural development (Panchayat Samiti), not urban city elections.",
+          "Districts are large administrative regions made up of multiple towns and villages, not divisions inside a city.",
+          "Panchayats are rural local self-government institutions at the village level.",
+          ""
+        ]
+      },
+      {
+        topic: "Sources of Income & Functions",
+        q: "8. Which of these is a major source of income for urban bodies?",
+        options: ["Property Tax", "Income Tax", "Customs Duty", "Agricultural Tax"],
+        correct: 0,
+        correctReason: "Urban local bodies collect Property Tax (house tax), water tax, and octroi/toll taxes to fund civic amenities.",
+        wrongReasons: [
+          "",
+          "Income Tax is collected by the Central Government on personal earnings, not by local municipalities.",
+          "Customs Duty is levied by the Central Government on goods imported into or exported out of India.",
+          "Urban local bodies govern cities and towns, so they rely on urban taxes like Property Tax rather than rural agricultural tax."
+        ]
+      }
+    ];
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let currentQ = 0;
+    let hue = 0;
+
+    const boxW = 220;
+    const boxH = 105;
+    const radius = 18;
+    const gap = 30;
+
+    const gridWidth = boxW * 2 + gap;
+    const startX = (canvas.width - gridWidth) / 2;
+    const startY = 125;
+
+    const boxes = [
+      { x: startX, y: startY, color: '#d32f2f', label: 'a', hueOffset: 0 },
+      { x: startX + boxW + gap, y: startY, color: '#212121', label: 'b', hueOffset: 90 },
+      { x: startX, y: startY + boxH + gap, color: '#2e7d32', label: 'c', hueOffset: 180 },
+      { x: startX + boxW + gap, y: startY + boxH + gap, color: '#ad1457', label: 'd', hueOffset: 270 }
+    ];
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawWrappedText(text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          lines.push(line.trim());
+          line = words[i] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+
+      const offsetY = lines.length > 1 ? -10 : 0;
+      lines.forEach((l, idx) => {
+        ctx.fillText(l, x, y + offsetY + idx * lineHeight);
+      });
+    }
+
+    function buildNavBar() {
+      navBar.innerHTML = '';
+      questions.forEach((item, index) => {
+        const btn = document.createElement('button');
+        btn.textContent = `Q${index + 1}`;
+        btn.className = 'q-pill';
+        if (index === currentQ) btn.classList.add('active');
+
+        if (userAnswers[index] !== null) {
+          if (userAnswers[index] === item.correct) {
+            btn.classList.add('correct');
+          } else {
+            btn.classList.add('wrong');
+          }
+        }
+
+        btn.onclick = () => goToQuestion(index);
+        navBar.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans !== null) {
+          if (ans === questions[idx].correct) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      document.getElementById('scoreText').textContent = `Score: ${correctCount} / ${questions.length}`;
+      document.getElementById('correctText').textContent = `Correct: ${correctCount}`;
+      document.getElementById('wrongText').textContent = `Wrong: ${wrongCount}`;
+    }
+
+    function updateFeedbackUI() {
+      const chosen = userAnswers[currentQ];
+      const qObj = questions[currentQ];
+
+      if (chosen === null) {
+        feedback.style.color = '#222';
+        feedback.textContent = 'Click a box (a, b, c, or d) to answer!';
+        explanationBox.style.display = 'none';
+        return;
+      }
+
+      const correctIndex = qObj.correct;
+      const correctLetter = boxes[correctIndex].label;
+      const correctText = qObj.options[correctIndex];
+
+      if (chosen === correctIndex) {
+        feedback.style.color = '#2e7d32';
+        feedback.textContent = `Correct! Answer: (${correctLetter}) ${correctText}`;
+        explanationBox.className = 'correct-box';
+        explanationBox.style.display = 'block';
+        explanationBox.innerHTML = `<strong>Why (${correctLetter}) is correct:</strong> ${qObj.correctReason}`;
+      } else {
+        feedback.style.color = '#c62828';
+        feedback.textContent = `Wrong! Correct Answer: (${correctLetter}) ${correctText}`;
+        explanationBox.className = 'wrong-box';
+        explanationBox.style.display = 'block';
+        explanationBox.innerHTML = `
+          <strong>Why (${boxes[chosen].label}) is incorrect:</strong> ${qObj.wrongReasons[chosen]}<br><br>
+          <strong>Why (${correctLetter}) is correct:</strong> ${qObj.correctReason}
+        `;
+      }
+    }
+
+    function goToQuestion(index) {
+      document.getElementById('summaryPanel').style.display = 'none';
+      document.getElementById('quizArea').style.display = 'flex';
+      currentQ = index;
+      buildNavBar();
+      updateFeedbackUI();
+    }
+
+    function nextQuestion() {
+      if (currentQ < questions.length - 1) {
+        goToQuestion(currentQ + 1);
+      } else {
+        showSummary();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        goToQuestion(currentQ - 1);
+      }
+    }
+
+    function showSummary() {
+      document.getElementById('quizArea').style.display = 'none';
+      const summaryPanel = document.getElementById('summaryPanel');
+      summaryPanel.style.display = 'block';
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+      const weakTopics = new Set();
+
+      userAnswers.forEach((ans, idx) => {
+        if (ans === null) {
+          unattemptedCount++;
+          weakTopics.add(questions[idx].topic);
+        } else if (ans === questions[idx].correct) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          weakTopics.add(questions[idx].topic);
+        }
+      });
+
+      document.getElementById('finalStats').innerHTML = `
+        Total Questions: ${questions.length} &nbsp;|&nbsp;
+        <span style="color:#2e7d32;">Correct: ${correctCount}</span> &nbsp;|&nbsp;
+        <span style="color:#c62828;">Wrong: ${wrongCount}</span> &nbsp;|&nbsp;
+        <span style="color:#666;">Unattempted: ${unattemptedCount}</span>
+      `;
+
+      const practiceSection = document.getElementById('practiceSection');
+      if (weakTopics.size === 0) {
+        practiceSection.innerHTML = `
+          <div style="background:#e8f5e9; border-left:5px solid #2e7d32; padding:12px; border-radius:6px; color:#1b5e20;">
+            <strong>Excellent work!</strong> You answered every question correctly across all topics in Chapter 24.
+          </div>
+        `;
+      } else {
+        let listItems = '';
+        weakTopics.forEach(topic => {
+          listItems += `<li><strong>${topic}</strong></li>`;
+        });
+        practiceSection.innerHTML = `
+          <div class="practice-list">
+            <strong>Areas you need to practice more (from Chapter 24):</strong>
+            <ul>${listItems}</ul>
+            <small>Tip: Tap any red or white question button at the top to review its explanation, or click Retake Quiz below.</small>
+          </div>
+        `;
+      }
+    }
+
+    function retakeQuiz() {
+      userAnswers = new Array(questions.length).fill(null);
+      updateStats();
+      goToQuestion(0);
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const mouseX = (e.clientX - rect.left) * scaleX;
+      const mouseY = (e.clientY - rect.top) * scaleY;
+
+      boxes.forEach((box, index) => {
+        if (
+          mouseX >= box.x &&
+          mouseX <= box.x + boxW &&
+          mouseY >= box.y &&
+          mouseY <= box.y + boxH
+        ) {
+          userAnswers[currentQ] = index;
+          buildNavBar();
+          updateStats();
+          updateFeedbackUI();
+        }
+      });
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#111';
+      ctx.font = 'bold 19px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawWrappedText(questions[currentQ].q, canvas.width / 2, 46, 540, 24);
+
+      ctx.fillStyle = '#555';
+      ctx.font = '14px Arial';
+      ctx.fillText(`Topic: ${questions[currentQ].topic}`, canvas.width / 2, 92);
+
+      const chosen = userAnswers[currentQ];
+      const correctIndex = questions[currentQ].correct;
+
+      boxes.forEach((box, index) => {
+        ctx.fillStyle = box.color;
+
+        if (chosen !== null && index === correctIndex) {
+          ctx.strokeStyle = '#00e676';
+          ctx.lineWidth = 7;
+        } else if (chosen === index) {
+          ctx.strokeStyle = '#ffd600';
+          ctx.lineWidth = 6;
+        } else {
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 3;
+        }
+
+        drawRoundedRect(box.x, box.y, boxW, boxH, radius);
+        ctx.fill();
+        ctx.stroke();
+
+        const currentHue = (hue + box.hueOffset) % 360;
+        ctx.fillStyle = `hsl(${currentHue}, 100%, 75%)`;
+        ctx.font = 'bold 28px Arial';
+        ctx.fillText(`(${box.label})`, box.x + boxW / 2, box.y + 34);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px Arial';
+        ctx.fillText(questions[currentQ].options[index], box.x + boxW / 2, box.y + 74);
+      });
+
+      hue = (hue + 2) % 360;
+      requestAnimationFrame(animate);
+    }
+
+    buildNavBar();
+    updateStats();
+    animate();
+  </script>
+</body>
+</html>

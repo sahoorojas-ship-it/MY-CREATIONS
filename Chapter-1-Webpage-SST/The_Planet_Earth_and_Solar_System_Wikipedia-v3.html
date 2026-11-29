@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Planet Earth and the Solar System - Wikipedia</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #eaecf0;
+            --text-primary: #202122;
+            --text-secondary: #54595d;
+            --link-color: #3366cc;
+            --link-visited: #795cb2;
+            --border-color: #a2a9b1;
+            --border-subtle: #c8ccd1;
+            --infobox-bg: #f8f9fa;
+            --infobox-header: #cedff2;
+            --dyk-bg: #f5faff;
+            --dyk-border: #a3b1bf;
+            --tooltip-bg: #ffffff;
+            --tooltip-shadow: rgba(0, 0, 0, 0.22);
+            --highlight-bg: #eaf3ff;
+            --answer-bg: #e6f4ea;
+            --answer-border: #1e8e3e;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #101418;
+            --bg-secondary: #1a1f25;
+            --bg-tertiary: #272d35;
+            --text-primary: #eaecf0;
+            --text-secondary: #a2a9b1;
+            --link-color: #6b9eff;
+            --link-visited: #b599e6;
+            --border-color: #54595d;
+            --border-subtle: #363c42;
+            --infobox-bg: #1a1f25;
+            --infobox-header: #26384d;
+            --dyk-bg: #182330;
+            --dyk-border: #384e66;
+            --tooltip-bg: #20262e;
+            --tooltip-shadow: rgba(0, 0, 0, 0.65);
+            --highlight-bg: #223042;
+            --answer-bg: #173321;
+            --answer-border: #34a853;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Lato, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            font-size: 16px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        /* Top Wikipedia Header */
+        header.wiki-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 24px;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .wiki-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wiki-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f8f9fa, #c8ccd1);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Linux Libertine', Georgia, Times, serif;
+            font-weight: bold;
+            font-size: 22px;
+            color: #202122;
+        }
+
+        .wiki-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wiki-wordmark {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .wiki-tagline {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .wiki-search-bar {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            max-width: 450px;
+            margin: 0 20px;
+        }
+
+        .wiki-search-bar input {
+            width: 100%;
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 2px 0 0 2px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .wiki-search-bar button {
+            padding: 6px 14px;
+            border: 1px solid var(--border-color);
+            border-left: none;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0 2px 2px 0;
+        }
+
+        .theme-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.15s;
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        /* Layout Grid */
+        .wiki-container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            gap: 28px;
+        }
+
+        @media (max-width: 900px) {
+            .wiki-container {
+                grid-template-columns: 1fr;
+            }
+            aside.wiki-sidebar {
+                display: none;
+            }
+        }
+
+        /* Sidebar TOC */
+        aside.wiki-sidebar {
+            position: sticky;
+            top: 75px;
+            height: calc(100vh - 95px);
+            overflow-y: auto;
+            padding-right: 12px;
+            border-right: 1px solid var(--border-subtle);
+            font-size: 13.5px;
+        }
+
+        .toc-title {
+            font-weight: 700;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            margin-bottom: 6px;
+        }
+
+        .toc-list a {
+            color: var(--link-color);
+            text-decoration: none;
+            display: block;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .toc-list a:hover {
+            text-decoration: underline;
+            background-color: var(--bg-secondary);
+        }
+
+        .toc-sublist {
+            list-style: none;
+            padding-left: 16px;
+            margin-top: 4px;
+        }
+
+        /* Main Article Content */
+        main.wiki-article {
+            max-width: 960px;
+        }
+
+        .article-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        h1.article-title {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 29px;
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        .article-tabs {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+            padding-bottom: 6px;
+        }
+
+        .article-tab {
+            color: var(--link-color);
+            text-decoration: none;
+            padding-bottom: 6px;
+        }
+
+        .article-tab.active {
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--text-primary);
+        }
+
+        .site-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .hatnote {
+            font-style: italic;
+            padding-left: 24px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        h2 {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 23px;
+            font-weight: normal;
+            border-bottom: 1px solid var(--border-color);
+            margin-top: 28px;
+            margin-bottom: 12px;
+            padding-bottom: 3px;
+            clear: both;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        /* Infobox */
+        .infobox {
+            float: right;
+            width: 340px;
+            margin: 0 0 18px 22px;
+            background-color: var(--infobox-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        @media (max-width: 650px) {
+            .infobox {
+                float: none;
+                width: 100%;
+                margin: 0 0 18px 0;
+            }
+        }
+
+        .infobox-title {
+            background-color: var(--infobox-header);
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 6px;
+            margin-bottom: 8px;
+        }
+
+        .infobox-image {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .infobox-image img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            min-height: 195px;
+            max-height: 240px;
+            object-fit: contain;
+            background-color: #0b0f19;
+            border-radius: 3px;
+            display: block;
+        }
+
+        .infobox-caption {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .infobox table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .infobox th {
+            text-align: left;
+            vertical-align: top;
+            padding: 5px 6px;
+            width: 40%;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .infobox td {
+            padding: 5px 6px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* Thumbnail Figures */
+        .thumb {
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-secondary);
+            padding: 6px;
+            margin-bottom: 16px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .thumb img {
+            width: 100%;
+            display: block;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .thumb.tright {
+            float: right;
+            clear: right;
+            margin-left: 22px;
+            width: 340px;
+        }
+
+        .thumb.tright img {
+            width: 100%;
+            height: auto;
+            min-height: 200px;
+            max-height: 260px;
+            object-fit: contain;
+            background-color: #0b0f19;
+        }
+
+        .thumb.tcenter {
+            width: 100%;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        .thumb.tcenter img {
+            width: 100%;
+            max-width: 780px;
+            height: auto;
+            min-height: 300px;
+            max-height: 390px;
+            margin: 0 auto;
+            object-fit: contain;
+            background-color: #050811;
+        }
+
+        .thumbcaption {
+            padding-top: 6px;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        /* Do You Know Boxes */
+        .dyk-box {
+            background-color: var(--dyk-bg);
+            border: 1px solid var(--dyk-border);
+            border-left: 4px solid var(--link-color);
+            padding: 12px 16px;
+            margin: 18px 0;
+            border-radius: 2px;
+            clear: both;
+        }
+
+        .dyk-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .dyk-box ul {
+            margin-left: 20px;
+        }
+
+        .dyk-box li {
+            margin-bottom: 6px;
+        }
+
+        /* Wikipedia Data Table */
+        table.wikitable {
+            border-collapse: collapse;
+            margin: 16px 0;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        table.wikitable th, table.wikitable td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        table.wikitable th {
+            background-color: var(--bg-tertiary);
+            font-weight: 700;
+        }
+
+        table.wikitable tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Hover Meaning Terms & Sentences */
+        .wiki-term {
+            color: var(--link-color);
+            border-bottom: 1px dashed var(--link-color);
+            cursor: help;
+            position: relative;
+            transition: background-color 0.15s;
+        }
+
+        .wiki-term:hover {
+            background-color: var(--highlight-bg);
+        }
+
+        .wiki-sentence {
+            border-bottom: 1px dotted var(--border-color);
+            cursor: help;
+            transition: background-color 0.15s;
+        }
+
+        .wiki-sentence:hover {
+            background-color: var(--highlight-bg);
+        }
+
+        /* Floating Hover Card with Real Google Photo */
+        #wiki-hovercard {
+            position: fixed;
+            z-index: 9999;
+            width: 380px;
+            background-color: var(--tooltip-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: 0 6px 20px var(--tooltip-shadow);
+            display: none;
+            overflow: hidden;
+            pointer-events: none;
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+
+        .hovercard-img {
+            width: 100%;
+            height: 195px;
+            background-color: #0b0f19;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hovercard-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .hovercard-body {
+            padding: 12px;
+        }
+
+        .hovercard-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: var(--link-color);
+        }
+
+        .hovercard-type {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        /* Exercises & Answers Styling */
+        .exercise-section {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 18px 22px;
+            margin-top: 20px;
+            border-radius: 3px;
+        }
+
+        .question-block {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .q-text {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .mcq-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 6px;
+            margin: 6px 0 8px 18px;
+            font-size: 14.5px;
+        }
+
+        .ans-box {
+            background-color: var(--answer-bg);
+            border-left: 3px solid var(--answer-border);
+            padding: 6px 12px;
+            margin-top: 6px;
+            font-size: 14.5px;
+        }
+
+        .vbq-passage {
+            background-color: var(--bg-primary);
+            border-left: 4px solid var(--border-color);
+            padding: 12px 16px;
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+
+        .wiki-footer {
+            margin-top: 40px;
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Wikipedia Page Preview Tooltip -->
+<div id="wiki-hovercard">
+    <div class="hovercard-img">
+        <img id="hc-img" src="" alt="Preview illustration">
+    </div>
+    <div class="hovercard-body">
+        <div class="hovercard-type" id="hc-type">Term Definition</div>
+        <div class="hovercard-title" id="hc-title">Title</div>
+        <div id="hc-desc">Description goes here.</div>
+    </div>
+</div>
+
+<!-- Top Navigation Header -->
+<header class="wiki-header">
+    <div class="wiki-brand">
+        <div class="wiki-logo">W</div>
+        <div class="wiki-title-group">
+            <span class="wiki-wordmark">WIKIPEDIA</span>
+            <span class="wiki-tagline">The Free Encyclopedia &bull; DAV Class VI Social Science Edition</span>
+        </div>
+    </div>
+
+    <div class="wiki-search-bar">
+        <input type="text" id="wikiSearch" placeholder="Search article text or jump to section..." onkeyup="highlightSearch()">
+        <button onclick="highlightSearch()">Search</button>
+    </div>
+
+    <div class="theme-controls">
+        <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" title="Switch between Light and Dark theme">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark Mode</span>
+        </button>
+    </div>
+</header>
+
+<div class="wiki-container">
+    <!-- Left Sidebar Table of Contents -->
+    <aside class="wiki-sidebar">
+        <div class="toc-title">Contents</div>
+        <ul class="toc-list">
+            <li><a href="#top">(Top)</a></li>
+            <li><a href="#galaxies">1. Galaxies</a></li>
+            <li><a href="#stars">2. Stars</a></li>
+            <li><a href="#constellations">3. Constellations</a></li>
+            <li>
+                <a href="#solar-system">4. The Solar System</a>
+                <ul class="toc-sublist">
+                    <li><a href="#evolution">4.1 The Evolution of the Solar System</a></li>
+                </ul>
+            </li>
+            <li><a href="#the-sun">5. The Sun</a></li>
+            <li><a href="#the-planets">6. The Planets</a></li>
+            <li><a href="#the-earth">7. The Earth – A Unique Planet</a></li>
+            <li><a href="#satellites">8. Satellites</a></li>
+            <li>
+                <a href="#the-moon">9. The Moon – Our Nearest Companion</a>
+                <ul class="toc-sublist">
+                    <li><a href="#phases">9.1 Phases of the Moon</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#something-to-know">10. Something To Know (Exercises &amp; Answers)</a>
+                <ul class="toc-sublist">
+                    <li><a href="#sec-a">A. Tick the correct option</a></li>
+                    <li><a href="#sec-b">B. Fill in the blanks</a></li>
+                    <li><a href="#sec-c">C. Match the following</a></li>
+                    <li><a href="#sec-d">D. Answer in brief</a></li>
+                    <li><a href="#sec-e">E. Answer the following questions</a></li>
+                    <li><a href="#vbq">Value Based Question</a></li>
+                    <li><a href="#map-skill">Map Skill</a></li>
+                    <li><a href="#something-to-do">Something To Do</a></li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Article Area -->
+    <main class="wiki-article" id="top">
+        <div class="article-header">
+            <h1 class="article-title">The Planet Earth and the Solar System</h1>
+            <span style="font-size: 13px; color: var(--text-secondary);">Class VI &bull; DAV Social Science &bull; Chapter 1</span>
+        </div>
+
+        <div class="article-tabs">
+            <a href="#top" class="article-tab active">Article</a>
+            <a href="#something-to-know" class="article-tab">Exercises &amp; Solutions</a>
+            <span style="margin-left: auto; color: var(--text-secondary); font-size: 12px;">💡 <strong>Tip:</strong> Hover over underlined words or dotted sentences to view real space photos &amp; meanings!</span>
+        </div>
+
+        <div class="site-sub">From Wikipedia, the free encyclopedia (Exact DAV Class 6 SST Chapter 1 Curriculum Text)</div>
+        <div class="hatnote">For interactive study, hover over any highlighted word or dotted sentence to see an image symbolizing its meaning.</div>
+
+        <!-- Wikipedia Infobox -->
+        <aside class="infobox">
+            <div class="infobox-title">The Planet Earth &amp; Solar System</div>
+            <div class="infobox-image">
+                <img src="https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg" alt="The Solar System">
+                <div class="infobox-caption">Our Solar System located in the Orion Arm of the Milky Way Galaxy</div>
+            </div>
+            <table>
+                <tr><th>Home Galaxy</th><td>Milky Way (Akash Ganga)</td></tr>
+                <tr><th>Star</th><td>The Sun (150 million km away)</td></tr>
+                <tr><th>Total Planets</th><td>8 (Mercury to Neptune)</td></tr>
+                <tr><th>Unique Planet</th><td>Earth (3rd from Sun, 5th in size)</td></tr>
+                <tr><th>Earth's Satellite</th><td>The Moon (3,84,000 km away)</td></tr>
+                <tr><th>Nearest Other Star</th><td>Proxima Centauri (4&frac12; light years)</td></tr>
+            </table>
+        </aside>
+
+        <!-- Lead Section -->
+        <p>
+            We can see countless glittering tiny objects in the sky at night. Most of these appear twinkling. They are <span class="wiki-term" data-key="stars">stars</span>. The other glittering objects which do not seem to be twinkling may be <span class="wiki-term" data-key="planets">planets</span>. During the day, we see the Sun, which is also a star.
+        </p>
+        <p>
+            <span class="wiki-sentence" data-key="sent_celestial">All the objects in the sky, which appear similar to us, are the heavenly bodies.</span> The sun, the stars, the moon, the planets and other objects are all <span class="wiki-term" data-key="celestial">heavenly or celestial bodies</span>. You would be surprised to know that even our earth, on which we live, is a celestial body.
+        </p>
+        <p>
+            The stars and the planets, which we see in the sky, are very small part of the vast 'Space', which is limitless. There are billions of celestial bodies spread over the vast space. They are very, very far away from us. Hence, we cannot see all of them. <span class="wiki-sentence" data-key="sent_universe">The vast limitless space which includes all celestial bodies is called <span class="wiki-term" data-key="universe">Universe</span>.</span>
+        </p>
+
+        <!-- GALAXIES -->
+        <h2 id="galaxies">GALAXIES</h2>
+
+        <div class="thumb tright">
+            <img src="https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg" alt="Spiral Galaxy">
+            <div class="thumbcaption"><strong>Galaxy:</strong> A huge cluster of billions of stars, gas, and dust held together by mutual gravitational force.</div>
+        </div>
+
+        <p>
+            Though there are billions of celestial bodies spread in the vast universe, they are not uniformly distributed in the space. The countless stars in the space form huge clusters. One cluster may contain billions of stars. <span class="wiki-sentence" data-key="sent_gravity">All the stars in a cluster are held together by mutual <span class="wiki-term" data-key="gravity">gravitational force</span>.</span> Such a huge cluster of billions of stars, along with the giant collection of gas and dust, is called a <span class="wiki-term" data-key="galaxy">Galaxy</span>.
+        </p>
+        <p>
+            Our earth, along with the other planets, forms the Solar System. The Solar System is located in the outward spiral (<span class="wiki-term" data-key="orion">Orion Arm</span>) of the <span class="wiki-term" data-key="milkyway">Milky Way Galaxy (Akash Ganga)</span>. Most likely, there are billions of other solar systems in our galaxy and billions of galaxies in the universe.
+        </p>
+
+        <div class="dyk-box">
+            <div class="dyk-header">💡 Do You Know?</div>
+            <p style="margin-bottom:0;">
+                Milky Way Galaxy, a faint white band, stretching across the sky, is a barred spiral galaxy. It contains a bar across its center region and has two major arms. The Orion Arm is located between two major arms.
+            </p>
+        </div>
+
+        <p>
+            As we know, there are different types of celestial bodies in the universe. Let us learn more about some of them.
+        </p>
+
+        <!-- STARS -->
+        <h2 id="stars">STARS</h2>
+
+        <div class="thumb tright">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/ESO-VLT-Laser-phot-33a-07.jpg" alt="Countless Stars in the Night Sky">
+            <div class="thumbcaption"><strong>Stars:</strong> Self-luminous heavenly bodies made up of hot gases whose distance is measured in light years.</div>
+        </div>
+
+        <p>
+            <span class="wiki-sentence" data-key="sent_stars">Stars are <span class="wiki-term" data-key="self_luminous">self-luminous</span> heavenly bodies.</span> They are made up of hot gases. They generate heat and light and radiate it in the space. The number of stars is countless. We cannot see all of them at a time. It has been said that, at one time, we can see not more than 6,000 stars. Though, stars are very huge bodies, they look very small as they are very far away from the earth. The distance between celestial bodies is usually measured in a unit known as <span class="wiki-term" data-key="light_year">light year</span>.
+        </p>
+        <p>
+            Some stars are so far away that the light radiated by them reaches us in millions of years. The nearest star to the earth, other than the sun, is the '<span class="wiki-term" data-key="proxima">Proxima Centauri</span>'. It is about 4&frac12; light years away from us.
+        </p>
+
+        <div class="dyk-box">
+            <div class="dyk-header">💡 Do You Know?</div>
+            <ul>
+                <li><span class="wiki-sentence" data-key="sent_twinkle">Disturbance in the atmosphere causes star light to bend slightly. As a result, some of the light reaches us directly and some gets slightly bent away. This makes a star to twinkle.</span></li>
+                <li>Light travels at a speed of about 3 lakh km per second. The distance covered by a ray of light in a year or 365 days is called a light year.</li>
+            </ul>
+        </div>
+
+        <!-- CONSTELLATIONS -->
+        <h2 id="constellations">CONSTELLATIONS</h2>
+
+        <div class="thumb tright">
+            <img src="https://earthsky.org/upl/2021/10/Big-Dipper-Little-Dipper-Polaris-e1635737478786.jpg" alt="Constellation and Polaris">
+            <div class="thumbcaption"><strong>Constellation &amp; Polaris:</strong> The two pointer stars of Saptarishi Mandal (Big Dipper) point directly toward the Pole Star (Polaris / Dhruv Tara) in the north.</div>
+        </div>
+
+        <p>
+            If you observe the stars in the clear night sky, they appear to form different shapes and patterns and move from west to east. The formations may resemble animals, humans or any other object. <span class="wiki-sentence" data-key="sent_constellation">The groups of stars which are recognised by their formations are called <span class="wiki-term" data-key="constellation">Constellations</span>.</span>
+        </p>
+        <p>
+            <span class="wiki-term" data-key="ursa_major">Ursa Major</span>, also called the Great Bear, is a constellation of several stars. It appears in the northern sky. In India, the seven stars called <span class="wiki-term" data-key="saptarishi">Saptarishi Mandal</span>, is a part of Great Bear. There are several other formations of stars, which have been given names by the astronomers. The two brightest stars at the head of the Saptarishi Mandal, called Pointers, point towards the stationary star called <span class="wiki-term" data-key="polaris">Pole Star or Dhruv Tara</span> in the northern sky. Pole Star lies above the North Pole. It always indicates the North direction.
+        </p>
+        <p>
+            Indians and Greeks have been studying the shapes and patterns of stars since ancient times. In modern times, the space scientists and astronomers use powerful and large-sized telescopes to study the celestial bodies.
+        </p>
+
+        <!-- THE SOLAR SYSTEM -->
+        <h2 id="solar-system">THE SOLAR SYSTEM</h2>
+        <p>
+            The sun and its companion celestial bodies constitute the <span class="wiki-term" data-key="solar_system">Solar System</span>. The eight planets, their companion satellites, <span class="wiki-term" data-key="asteroids">asteroids</span>, <span class="wiki-term" data-key="meteors">meteors</span> and <span class="wiki-term" data-key="comets">comets</span> are the members of the solar system. <span class="wiki-sentence" data-key="sent_orbits">They all revolve around the sun on their fixed paths called <span class="wiki-term" data-key="orbits">Orbits</span>.</span>
+        </p>
+
+        <h3 id="evolution">The Evolution of the Solar System</h3>
+
+        <div class="thumb tright">
+            <img src="https://www.universetoday.com/article_images/protoplanetary-disk-web.preview.jpg" alt="Nebula forming Planets">
+            <div class="thumbcaption"><strong>Nebula forming Planets:</strong> Giant rotating cloud of gases and dust cooling into the Sun and planets.</div>
+        </div>
+
+        <p>
+            A question sometimes arises in our minds, how were the sun and its companions born? Some scientists believe that a giant cloud of gases and dust, called the <span class="wiki-term" data-key="nebula">Nebula</span>, appeared moving in the space about 4.6 billions of years ago. It cooled and gained very fast rotation. The eight balls of gases of different sizes were separated from the Nebula. The remaining central mass of the Nebula changed into a star known as the Sun. The other eight balls changed into planets.
+        </p>
+        <p>
+            It is believed that the satellites were formed when small balls of gases separated from the central mass and were attracted by their companion planets. They began to revolve around their planets.
+        </p>
+
+        <div class="dyk-box">
+            <div class="dyk-header">💡 Do You Know?</div>
+            <ul>
+                <li>The word 'planet' is derived from the Greek word <em>planas thai</em> which means 'wanderer'.</li>
+                <li>The word 'satellite' is derived from the Latin word <em>satellite</em> which means 'an attendant'.</li>
+                <li>The word 'solar' is derived from a Latin word <em>solaris</em> which means sun.</li>
+            </ul>
+        </div>
+
+        <!-- THE SUN -->
+        <h2 id="the-sun">THE SUN</h2>
+
+        <div class="thumb tright">
+            <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/hpd/space-weather/SDO_02-03-26_1415UT_131red_4k.png?w=1200&fit=clip" alt="The Sun">
+            <div class="thumbcaption"><strong>The Sun:</strong> The star at the centre of our solar system, 1.3 million times bigger than Earth, whose rays reach Earth in about 8 minutes.</div>
+        </div>
+
+        <p>
+            The Sun is a star. <span class="wiki-sentence" data-key="sent_sun">A star does not have a solid surface, but is a ball of gases held together by its own gravity.</span> It generates heat and light and radiates them into space. The Sun does not have any rings. It is the centre of our solar system. Life would not be possible on earth without the sun's intense energy.
+        </p>
+        <p>
+            The Sun is a very huge mass, much bigger than all its companions put together. It is about 1.3 million times bigger than our earth.
+        </p>
+        <p>
+            Due to the sun's huge size, all members of the solar system are held by its gravitational pull and they revolve round it in their respective orbits.
+        </p>
+        <p>
+            Though, the distance between the earth and the sun is about 150 million kilometres, it is the nearest star to the earth as compared to other stars. The rays of the sun reach the earth's surface in about eight minutes.
+        </p>
+
+        <!-- THE PLANETS -->
+        <h2 id="the-planets">THE PLANETS</h2>
+
+        <div class="thumb tcenter">
+            <img src="https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg" alt="The eight planets in the order of their distance from the Sun">
+            <div class="thumbcaption" style="text-align:center;"><strong>The eight planets in the order of their distance from the Sun:</strong> Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.</div>
+        </div>
+
+        <p>
+            Planets are the heavenly bodies which receive light and heat from the Sun. They do not have their own light. The total number of planets in the solar system are eight. In the order of their distances from the sun, they are- Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.
+        </p>
+        <p>
+            The first four planets in order of their distance from the Sun are- Mercury, Venus, Earth and Mars. They are called the <span class="wiki-term" data-key="terrestrial">terrestrial planets</span> because they have solid, rocky surfaces. Two of the outer planets, Jupiter and Saturn, are known as <span class="wiki-term" data-key="gas_giants">gas giants</span> whereas the more distant, Uranus and Neptune, are called <span class="wiki-term" data-key="ice_giants">ice giants</span>.
+        </p>
+        <p>
+            <span class="wiki-term" data-key="mercury">Mercury</span> has a thin atmosphere. The days are very hot, but at night temperature drops hundreds of degree below freezing point. It is the smallest planet in our solar system. <span class="wiki-term" data-key="venus">Venus</span> is the hottest planet due to its volcanic activities and thick atmosphere. It spins backwards. <span class="wiki-term" data-key="earth">Earth</span>, our home planet, is the only planet which supports life due to its optimum amount of heat, light and oxygen. <span class="wiki-term" data-key="mars">Mars</span>, known as the Red Planet, is a cold desert. Its atmosphere is too thin for liquid water to exist for long on the surface. <span class="wiki-term" data-key="jupiter">Jupiter</span>, <span class="wiki-term" data-key="saturn">Saturn</span>, <span class="wiki-term" data-key="uranus">Uranus</span> and <span class="wiki-term" data-key="neptune">Neptune</span> have rings. The rings around Jupiter are very faint and hence, cannot be seen by naked eyes. The atmosphere of Jupiter, Saturn and Uranus is mostly made up of hydrogen and helium. Other than these gases, Uranus has methane, which gives blue tint to it. Neptune is similar in composition to Uranus, composed primarily of hydrogen and helium along with traces of hydrocarbons and nitrogen. It also contains a higher proportion of ammonia and methane.
+        </p>
+
+        <div class="dyk-box">
+            <div class="dyk-header">💡 Do You Know?</div>
+            <ul>
+                <li>Earlier Pluto was considered as the ninth planet. In 2006, the International Astronomical Union (IAU) established a new category, <span class="wiki-term" data-key="dwarf_planet">dwarf planet</span>, for Eris and Pluto.</li>
+                <li>The ring around the saturn were first seen by Galileo a great astronomer of Italy, through his telescope in 1610 A.D.</li>
+            </ul>
+        </div>
+
+        <p>The rotation time and revolution time of eight planets are as follows:</p>
+
+        <table class="wikitable">
+            <thead>
+                <tr>
+                    <th>Planets</th>
+                    <th>Rotation Time</th>
+                    <th>Revolution Time around the Sun</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Mercury</td><td>59 days</td><td>88 days</td></tr>
+                <tr><td>Venus</td><td>243 days</td><td>225 days</td></tr>
+                <tr><td>Earth</td><td>24 hours</td><td>365 days and 6 hours</td></tr>
+                <tr><td>Mars</td><td>Little over 24 hours</td><td>687 days</td></tr>
+                <tr><td>Jupiter</td><td>10 hours</td><td>12 years</td></tr>
+                <tr><td>Saturn</td><td>10.7 hours</td><td>29 years</td></tr>
+                <tr><td>Uranus</td><td>17 hours</td><td>84 years</td></tr>
+                <tr><td>Neptune</td><td>16 hours</td><td>165 years</td></tr>
+            </tbody>
+        </table>
+
+        <!-- THE EARTH - A UNIQUE PLANET -->
+        <h2 id="the-earth">THE EARTH-A UNIQUE PLANET</h2>
+
+        <div class="thumb tright">
+            <img src="https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg" alt="Photograph of the earth taken from the space">
+            <div class="thumbcaption"><strong>Photograph of the earth taken from the space:</strong> Spherical in shape, bulging slightly at the equator and flattening at the poles.</div>
+        </div>
+
+        <p>
+            The earth, on which we live, is placed at third position in order of the distance from the sun. It ranks fifth in size. The earth completes one <span class="wiki-term" data-key="rotation">rotation</span> on its axis from west to east direction in about 24 hours, which makes one day. Its <span class="wiki-term" data-key="revolution">revolution</span> around the sun is covered in 365 days and 6 hours, which makes one year.
+        </p>
+        <p>
+            In ancient times, it was believed that the earth is a flat body, but in the fifth century CE, <span class="wiki-term" data-key="aryabhatta">Aryabhatta</span>, an Indian astronomer declared that the earth is spherical in shape. Now, the photographs of the earth taken from the space confirm its spherical shape. <span class="wiki-sentence" data-key="sent_geoid">The earth bulges slightly at the equator and flattens at the poles.</span>
+        </p>
+        <p>
+            Now let us learn the favourable conditions which support life on the earth.
+        </p>
+        <p>
+            Firstly, the earth receives moderate heat and light from the sun. This much quantity of heat and light is just sufficient to evolve and sustain all forms of life on the earth's surface. Other planets are either very hot or very cold.
+        </p>
+        <p>
+            Secondly, about two-third of earth's area is covered with water. Water is essential for human beings, animals and plants. No life can exist without water.
+        </p>
+        <p>
+            Thirdly, the earth has an envelope of air around it. It contains gases, water vapours and dust particles which help in supporting life on the planet. <span class="wiki-sentence" data-key="sent_atmosphere">Earth's <span class="wiki-term" data-key="atmosphere">atmosphere</span> protects us from the incoming meteoroids.</span>
+        </p>
+
+        <div class="dyk-box">
+            <div class="dyk-header">💡 Do You Know?</div>
+            <p style="margin-bottom:0;">
+                On September 24, 2014, India became the fourth country in the world to reach the orbit of Mars and the first to achieve it in its first attempt!
+            </p>
+        </div>
+
+        <!-- SATELLITES -->
+        <h2 id="satellites">SATELLITES</h2>
+
+        <div class="thumb tright">
+            <img src="https://science.nasa.gov/wp-content/uploads/2023/07/five-saturn-moons-from-cassini-pia12797.jpg?w=916" alt="Saturn with its satellites">
+            <div class="thumbcaption"><strong>Saturn with its satellites:</strong> Heavenly bodies revolving around their respective planets without their own light.</div>
+        </div>
+
+        <p>
+            <span class="wiki-sentence" data-key="sent_satellites">The heavenly bodies that revolve around their respective planets are called <span class="wiki-term" data-key="satellites">Satellites</span>.</span> Like the planets, satellites also do not have their own light and heat. They reflect light, which they receive from the sun. Each planet has one or more satellites, except the Mercury and the Venus. Our earth has one satellite. We call it the Moon. As of 2015 Saturn has 53, Jupiter has 50, Uranus has 27, Neptune has 13 and Mars has 2 satellites.
+        </p>
+
+        <!-- THE MOON -->
+        <h2 id="the-moon">THE MOON-OUR NEAREST COMPANION</h2>
+
+        <div class="thumb tright">
+            <img src="https://spaceplace.nasa.gov/how-many-moons/en/craters.jpg" alt="The Moon">
+            <div class="thumbcaption"><strong>The Moon:</strong> Earth's sole natural satellite (3,84,000 km away) with plains, valleys, and craters.</div>
+        </div>
+
+        <p>
+            The moon is the closest celestial body to the earth. Its distance from the earth is about 3,84,000 km. The moon also reflects light which it receives from the sun.
+        </p>
+        <p>
+            The moon rotates on its axis and also revolves around the earth. <span class="wiki-sentence" data-key="sent_moon_sync">The period of rotation of moon on its axis and that of revolution around the earth is the same, that is, 27.3 days. Due to the same period of both the movements, only one side of the moon is visible from the earth.</span> The other side always remains invisible.
+        </p>
+        <p>
+            The moon has a barren land comprising of plains, valleys and <span class="wiki-term" data-key="craters">craters</span>. Scientists believe that long ago, earth collided with another space object and resulted in throwing a big chunk of rocky material into the space and that led to the formation of the moon.
+        </p>
+        <p>
+            The moon does not have atmosphere around it. It becomes extremely hot during the day time in the light of the sun and extremely cold during night or in shadow. The temperature may increase to more than 214&deg;C during the day and falls down to - 184&deg;C during the night. Thus, no life can possibly exist on the moon.
+        </p>
+
+        <h3 id="phases">Phases of the Moon</h3>
+        <p>
+            We have already learnt that one side of the moon gets illuminated by the sun, which is visible to us. The position of the moon in relation to the sun changes every day. When the illuminated side of the moon is fully hidden from our view, it is called the <span class="wiki-term" data-key="new_moon">New Moon (Amavasya)</span>.
+        </p>
+
+        <!-- SOMETHING TO KNOW (EXERCISES + FULL ANSWERS) -->
+        <h2 id="something-to-know">Something To Know</h2>
+
+        <!-- Section A -->
+        <h3 id="sec-a">A. Tick (&#10003;) the correct option.</h3>
+        <div class="exercise-section">
+            <div class="question-block">
+                <div class="q-text">1. What do we call a huge cluster of billions of stars?</div>
+                <div class="mcq-options">
+                    <span>(a) asteroids</span>
+                    <span>(b) meteors</span>
+                    <span><strong>(c) galaxy &#10003;</strong></span>
+                    <span>(d) universe</span>
+                </div>
+                <div class="ans-box"><strong>Answer:</strong> (c) galaxy</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">2. Which one of the following is the hottest planet?</div>
+                <div class="mcq-options">
+                    <span>(a) Mercury</span>
+                    <span><strong>(b) Venus &#10003;</strong></span>
+                    <span>(c) Mars</span>
+                    <span>(d) Jupiter</span>
+                </div>
+                <div class="ans-box"><strong>Answer:</strong> (b) Venus</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">3. Which is the most distant planet from the Sun?</div>
+                <div class="mcq-options">
+                    <span>(a) Uranus</span>
+                    <span><strong>(b) Neptune &#10003;</strong></span>
+                    <span>(c) Saturn</span>
+                    <span>(d) Jupiter</span>
+                </div>
+                <div class="ans-box"><strong>Answer:</strong> (b) Neptune</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">4. The planet which does not have any satellite is -</div>
+                <div class="mcq-options">
+                    <span><strong>(a) Venus &#10003;</strong></span>
+                    <span>(b) Mars</span>
+                    <span>(c) Neptune</span>
+                    <span>(d) Earth</span>
+                </div>
+                <div class="ans-box"><strong>Answer:</strong> (a) Venus (Note: Both Mercury and Venus have no satellites)</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">5. Which planet has two satellites?</div>
+                <div class="mcq-options">
+                    <span>(a) Mercury</span>
+                    <span>(b) Venus</span>
+                    <span>(c) Earth</span>
+                    <span><strong>(d) Mars &#10003;</strong></span>
+                </div>
+                <div class="ans-box"><strong>Answer:</strong> (d) Mars</div>
+            </div>
+        </div>
+
+        <!-- Section B -->
+        <h3 id="sec-b">B. Fill in the blanks.</h3>
+        <div class="exercise-section">
+            <div class="question-block">
+                <div class="q-text">1. The vast limitless space which includes all celestial bodies is called <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>.</div>
+                <div class="ans-box"><strong>Answer:</strong> Universe</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">2. The distance between celestial bodies is measured in a unit called <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>.</div>
+                <div class="ans-box"><strong>Answer:</strong> light year</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">3. <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> always indicates the north direction.</div>
+                <div class="ans-box"><strong>Answer:</strong> Pole Star (or Dhruv Tara / Polaris)</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">4. All the planets of our solar system revolve round the Sun in their fixed paths called <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>.</div>
+                <div class="ans-box"><strong>Answer:</strong> Orbits</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">5. <u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u> is the third nearest planet to the Sun.</div>
+                <div class="ans-box"><strong>Answer:</strong> Earth</div>
+            </div>
+        </div>
+
+        <!-- Section C -->
+        <h3 id="sec-c">C. Match the following:</h3>
+        <div class="exercise-section">
+            <table class="wikitable" style="margin-top:0;">
+                <thead>
+                    <tr>
+                        <th>Column A (Question)</th>
+                        <th>Column B (Given Options)</th>
+                        <th>Correct Match</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1. Great Bear</td><td>a. Nebula</td><td><strong>d. Constellation</strong></td></tr>
+                    <tr><td>2. Head of solar system</td><td>b. Mars</td><td><strong>c. Sun</strong></td></tr>
+                    <tr><td>3. A giant cloud of gases and dust</td><td>c. Sun</td><td><strong>a. Nebula</strong></td></tr>
+                    <tr><td>4. Shape of the earth</td><td>d. Constellation</td><td><strong>e. Spherical</strong></td></tr>
+                    <tr><td>5. Red Planet</td><td>e. Spherical</td><td><strong>b. Mars</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section D -->
+        <h3 id="sec-d">D. Answer the following questions in brief.</h3>
+        <div class="exercise-section">
+            <div class="question-block">
+                <div class="q-text">1. What are celestial bodies?</div>
+                <div class="ans-box"><strong>Answer:</strong> All the objects in the sky, which appear similar to us, are the heavenly bodies. The sun, the stars, the moon, the planets, our earth, and other objects are all heavenly or celestial bodies.</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">2. Why do stars look very small in the sky?</div>
+                <div class="ans-box"><strong>Answer:</strong> Though stars are very huge bodies, they look very small because they are very far away from the earth.</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">3. What is 'Saptarishi Mandal'?</div>
+                <div class="ans-box"><strong>Answer:</strong> 'Saptarishi Mandal' is a group of seven stars in the northern sky which forms a part of the Ursa Major (Great Bear) constellation. The two brightest stars at its head (called Pointers) point towards the Pole Star.</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">4. Name the planets which are gaseous bodies.</div>
+                <div class="ans-box"><strong>Answer:</strong> Jupiter, Saturn, Uranus, and Neptune are the gaseous outer planets (Jupiter and Saturn are known as gas giants, while Uranus and Neptune are called ice giants).</div>
+            </div>
+            <div class="question-block">
+                <div class="q-text">5. Which planet is the closest to Neptune?</div>
+                <div class="ans-box"><strong>Answer:</strong> Uranus is the closest planet to Neptune.</div>
+            </div>
+        </div>
+
+        <!-- Section E -->
+        <h3 id="sec-e">E. Answer the following questions.</h3>
+        <div class="exercise-section">
+            <div class="question-block">
+                <div class="q-text">1. Describe the formation of solar system.</div>
+                <div class="ans-box"><strong>Answer:</strong> Some scientists believe that a giant cloud of gases and dust, called the Nebula, appeared moving in space about 4.6 billion years ago. It cooled and gained very fast rotation. Eight balls of gases of different sizes separated from the Nebula and changed into planets, while the remaining central mass changed into a star known as the Sun. Small balls of gases separated and were attracted by their companion planets to form satellites.</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">2. State three features which make the earth a unique planet.</div>
+                <div class="ans-box"><strong>Answer:</strong> The three favourable conditions that make Earth a unique planet supporting life are:
+                    <ol style="margin-left: 20px; margin-top: 4px;">
+                        <li><strong>Moderate Heat and Light:</strong> The earth receives moderate heat and light from the sun, which is just sufficient to evolve and sustain all forms of life.</li>
+                        <li><strong>Presence of Water:</strong> About two-third of the earth's area is covered with water, which is essential for human beings, animals, and plants.</li>
+                        <li><strong>Protective Atmosphere:</strong> The earth has an envelope of air around it containing gases, water vapours, and dust particles that support life and protect us from incoming meteoroids.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">3. Mention three main characteristics of a satellite.</div>
+                <div class="ans-box"><strong>Answer:</strong> The three main characteristics of a satellite are:
+                    <ol style="margin-left: 20px; margin-top: 4px;">
+                        <li>Satellites are heavenly bodies that revolve around their respective planets.</li>
+                        <li>They do not have their own light and heat.</li>
+                        <li>They shine by reflecting the light which they receive from the sun.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">4. Give a brief description on the Phases of Moon with the help of a diagram.</div>
+                <div class="ans-box"><strong>Answer:</strong> Only one side of the moon gets illuminated by the sun, and the position of the moon in relation to the sun changes every day as it revolves around the earth. Consequently, we see different shapes of the illuminated part of the moon every night, known as the <strong>Phases of the Moon</strong>. When the illuminated side of the moon is fully hidden from our view, it is called the <strong>New Moon (Amavasya)</strong>, and when the fully illuminated side faces us, it is called the <strong>Full Moon (Purnima)</strong>.
+                    <div style="margin-top: 10px; text-align: center;">
+                        <img src="https://c.tadst.com/gfx/1200x630/moon-phases-explained.png?1" alt="Phases of the Moon Diagram" style="max-width: 480px; width: 100%; border-radius: 4px; border: 1px solid var(--border-subtle);">
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">5. Write a short note on the other celestial bodies (asteroids, meteoroids and comets) in the solar system.</div>
+                <div class="ans-box"><strong>Answer:</strong> Apart from the Sun, planets, and satellites, other small celestial bodies revolve around the Sun:
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li><strong>Asteroids:</strong> Numerous tiny rocky bodies that revolve around the Sun, mainly found in a belt between the orbits of Mars and Jupiter.</li>
+                        <li><strong>Meteoroids (Meteors):</strong> Small pieces of rocks moving around the Sun. When they enter Earth's atmosphere, they burn due to friction and appear as shooting stars (meteors).</li>
+                        <li><strong>Comets:</strong> Celestial bodies made of ice, dust, and gases that revolve around the Sun in long elliptical orbits and develop a bright glowing head and long tail when approaching the Sun.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Value Based Question -->
+        <h3 id="vbq">Value Based Question</h3>
+        <div class="exercise-section">
+            <div class="vbq-passage">
+                Indian Space Research Organisation (ISRO) was established in 1969. It was the same year when humans set foot on the moon for the first time. ISRO launched Chandrayaan-1 on October 22, 2008 from Sriharikota. It showed India's ability to do meaningful science at low cost, its leadership in a cooperative space venture and the capacity to develop essential technology within stipulated time. With this success, India became the fifth country to put a spacecraft into an orbit around the moon after the United States, Soviet Russia, Japan and China.
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">1. What is meant by 'meaningful science'?</div>
+                <div class="ans-box"><strong>Answer:</strong> 'Meaningful science' refers to scientific research and technological innovation aimed at solving real-world problems, improving human welfare, advancing knowledge peacefully, and achieving high-impact results efficiently and economically for the benefit of society.</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">2. Mention any two inventions to distinguish between 'science' and 'meaningful science'.</div>
+                <div class="ans-box"><strong>Answer:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li><strong>Science (Destructive/Harmful application):</strong> Invention of nuclear weapons or chemical weapons, which use scientific principles to cause mass destruction.</li>
+                        <li><strong>Meaningful Science (Constructive/Beneficial application):</strong> Invention of weather/communication satellites (like INSAT/Chandrayaan) and life-saving vaccines, which help forecast disasters, advance education, and save human lives.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">3. Explain the values and life skills which helped India to attain success in space.</div>
+                <div class="ans-box"><strong>Answer:</strong> The key values and life skills that helped India achieve success in space include teamwork and cooperation, self-reliance, cost-effective resource management, perseverance, time management (completing projects within stipulated time), and scientific curiosity.</div>
+            </div>
+        </div>
+
+        <!-- Map Skill -->
+        <h3 id="map-skill">Map Skill</h3>
+        <div class="exercise-section">
+            <div class="q-text">On the outline map of India, show the location of Indian space research centres.</div>
+            <div class="ans-box"><strong>Answer (Key Indian Space Research Centres to mark on the Map of India):</strong>
+                <ul style="margin-left: 20px; margin-top: 4px;">
+                    <li><strong>Bengaluru (Karnataka):</strong> ISRO Headquarters &amp; U R Rao Satellite Centre (URSC)</li>
+                    <li><strong>Sriharikota (Andhra Pradesh):</strong> Satish Dhawan Space Centre (SDSC) – India's primary rocket launch centre</li>
+                    <li><strong>Thiruvananthapuram (Kerala):</strong> Vikram Sarabhai Space Centre (VSSC)</li>
+                    <li><strong>Ahmedabad (Gujarat):</strong> Space Applications Centre (SAC)</li>
+                    <li><strong>Hyderabad (Telangana):</strong> National Remote Sensing Centre (NRSC)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Something To Do -->
+        <h3 id="something-to-do">Something To Do</h3>
+        <div class="exercise-section">
+            <div class="question-block">
+                <div class="q-text">1. Prepare a model (working or static) of the Solar System.</div>
+                <div class="ans-box"><strong>Activity Guide:</strong> Use thermocol or clay balls of proportional sizes painted to represent the Sun and the 8 planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn with cardboard rings, Uranus, and Neptune) mounted on wire orbits around the central Sun.</div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">2. When was Mars Orbiter Mission (MOM) launched by India? What are its achievements and why it is so important for us?</div>
+                <div style="margin: 10px 0;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Mars_Orbiter_Mission_Over_Mars_%2815237158879%29.jpg" alt="Mars Orbiter Mission (MOM) - ISRO" style="max-width: 340px; width: 100%; border-radius: 4px; border: 1px solid var(--border-subtle);">
+                </div>
+                <div class="ans-box"><strong>Answer:</strong>
+                    <ul style="margin-left: 20px; margin-top: 4px;">
+                        <li><strong>Launch Date:</strong> Mars Orbiter Mission (MOM), also called <em>Mangalyaan</em>, was launched by ISRO on <strong>November 5, 2013</strong>, and successfully entered Mars' orbit on <strong>September 24, 2014</strong>.</li>
+                        <li><strong>Achievements:</strong> India became the <strong>fourth</strong> space agency/country in the world to reach Mars orbit and the <strong>first nation in the world to succeed on its very first attempt</strong>, at the lowest cost ever (~$74 million).</li>
+                        <li><strong>Importance:</strong> It demonstrated India's indigenous technological capability in deep-space navigation, spacecraft autonomy, and cost-effective engineering, while studying the Martian surface, atmosphere, and minerals.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="q-text">3. Collect pictures related to the landing of man on the moon and make a scrap file. You may also collect information about dates on which certain celestial bodies like Mars were seen from the earth.</div>
+                <div class="ans-box"><strong>Reference Note:</strong> Neil Armstrong became the first human to step on the Moon on <strong>July 20, 1969</strong> during NASA's Apollo 11 mission, followed by Buzz Aldrin. Mars appears brightest from Earth roughly every 26 months during Mars Opposition.</div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer class="wiki-footer">
+    DAV Class VI Social Science &bull; Chapter 1: The Planet Earth and the Solar System &bull; Interactive Wikipedia-Style Study Edition
+</footer>
+
+<script>
+    // Dictionary of Terms and Sentences with Real Google Image URLs
+    const hoverDictionary = {
+        "stars": {
+            type: "Term Meaning",
+            title: "Stars",
+            desc: "Self-luminous heavenly bodies made up of hot gases that generate their own heat and light and radiate it into space.",
+            img: "https://upload.wikimedia.org/wikipedia/commons/4/43/ESO-VLT-Laser-phot-33a-07.jpg"
+        },
+        "planets": {
+            type: "Term Meaning",
+            title: "Planets (Greek: planas thai = wanderer)",
+            desc: "Heavenly bodies that do not have their own light or heat; they revolve around the Sun in fixed orbits and reflect sunlight.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg"
+        },
+        "celestial": {
+            type: "Term Meaning",
+            title: "Celestial / Heavenly Bodies",
+            desc: "All natural objects shining in the sky—including the Sun, stars, Moon, planets, asteroids, and even our Earth.",
+            img: "https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg"
+        },
+        "universe": {
+            type: "Term Meaning",
+            title: "Universe",
+            desc: "The vast, limitless space that contains billions of galaxies, stars, planets, and all other celestial bodies.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg"
+        },
+        "gravity": {
+            type: "Term Meaning",
+            title: "Gravitational Force",
+            desc: "An invisible attractive pull between masses that holds stars together in galaxies and keeps planets orbiting the Sun.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg"
+        },
+        "galaxy": {
+            type: "Term Meaning",
+            title: "Galaxy",
+            desc: "A massive cluster of billions of stars, gas, and dust bound together by mutual gravitational force.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg"
+        },
+        "orion": {
+            type: "Term Meaning",
+            title: "Orion Arm",
+            desc: "The outward spiral arm of the Milky Way Galaxy where our Solar System is located, situated between two major spiral arms.",
+            img: "https://upload.wikimedia.org/wikipedia/commons/4/43/ESO-VLT-Laser-phot-33a-07.jpg"
+        },
+        "milkyway": {
+            type: "Term Meaning",
+            title: "Milky Way Galaxy (Akash Ganga)",
+            desc: "Our home barred spiral galaxy, appearing as a faint white band stretching across the night sky.",
+            img: "https://upload.wikimedia.org/wikipedia/commons/4/43/ESO-VLT-Laser-phot-33a-07.jpg"
+        },
+        "self_luminous": {
+            type: "Term Meaning",
+            title: "Self-Luminous",
+            desc: "Capable of producing and emitting its own light and heat energy (like the Sun and other stars), unlike planets or moons.",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/hpd/space-weather/SDO_02-03-26_1415UT_131red_4k.png?w=1200&fit=clip"
+        },
+        "light_year": {
+            type: "Term Meaning",
+            title: "Light Year",
+            desc: "A unit of astronomical distance equal to the distance a ray of light travels in one year (365 days) at ~3 lakh km/sec.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg"
+        },
+        "proxima": {
+            type: "Term Meaning",
+            title: "Proxima Centauri",
+            desc: "The closest star to Earth after the Sun, located approximately 4&frac12; (4.5) light years away.",
+            img: "https://upload.wikimedia.org/wikipedia/commons/4/43/ESO-VLT-Laser-phot-33a-07.jpg"
+        },
+        "constellation": {
+            type: "Term Meaning",
+            title: "Constellation",
+            desc: "A recognizable group or pattern of stars in the night sky resembling animals, humans, or objects (e.g., Ursa Major).",
+            img: "https://earthsky.org/upl/2021/10/Big-Dipper-Little-Dipper-Polaris-e1635737478786.jpg"
+        },
+        "ursa_major": {
+            type: "Term Meaning",
+            title: "Ursa Major (Great Bear)",
+            desc: "A prominent northern constellation of several stars; Saptarishi Mandal is a well-known part of it.",
+            img: "https://earthsky.org/upl/2021/10/Big-Dipper-Little-Dipper-Polaris-e1635737478786.jpg"
+        },
+        "saptarishi": {
+            type: "Term Meaning",
+            title: "Saptarishi Mandal",
+            desc: "Indian name for the seven bright stars forming part of the Great Bear constellation; its two pointer stars locate the Pole Star.",
+            img: "https://earthsky.org/upl/2021/10/Big-Dipper-Little-Dipper-Polaris-e1635737478786.jpg"
+        },
+        "polaris": {
+            type: "Term Meaning",
+            title: "Pole Star (Dhruv Tara / Polaris)",
+            desc: "A stationary star located directly above the North Pole that always indicates the North direction.",
+            img: "https://earthsky.org/upl/2021/10/Big-Dipper-Little-Dipper-Polaris-e1635737478786.jpg"
+        },
+        "solar_system": {
+            type: "Term Meaning",
+            title: "Solar System (Latin: solaris = sun)",
+            desc: "The Sun along with its eight planets, satellites, asteroids, meteors, and comets revolving around it.",
+            img: "https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg"
+        },
+        "asteroids": {
+            type: "Term Meaning",
+            title: "Asteroids",
+            desc: "Small rocky celestial bodies that revolve around the Sun, mostly found between the orbits of Mars and Jupiter.",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/5264/Asteroid_Bennu-1.jpeg?w=800&h=600&fit=clip"
+        },
+        "meteors": {
+            type: "Term Meaning",
+            title: "Meteors / Meteoroids",
+            desc: "Small pieces of rock moving in space that burn up with a bright streak when entering Earth's atmosphere.",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/internal_resources/5264/Asteroid_Bennu-1.jpeg?w=800&h=600&fit=clip"
+        },
+        "comets": {
+            type: "Term Meaning",
+            title: "Comets",
+            desc: "Icy celestial bodies that orbit the Sun and develop a glowing head and long tail when they come near the Sun.",
+            img: "https://spaceplace.nasa.gov/comets/en/comet_ISON.en.jpg"
+        },
+        "orbits": {
+            type: "Term Meaning",
+            title: "Orbits",
+            desc: "Fixed elongated paths along which planets and other celestial bodies revolve around the Sun.",
+            img: "https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg"
+        },
+        "nebula": {
+            type: "Term Meaning",
+            title: "Nebula",
+            desc: "A giant spinning cloud of gases and dust in space from which the Sun and planets formed about 4.6 billion years ago.",
+            img: "https://www.universetoday.com/article_images/protoplanetary-disk-web.preview.jpg"
+        },
+        "terrestrial": {
+            type: "Term Meaning",
+            title: "Terrestrial Planets",
+            desc: "The first four inner planets (Mercury, Venus, Earth, Mars) characterized by solid, rocky surfaces.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg"
+        },
+        "gas_giants": {
+            type: "Term Meaning",
+            title: "Gas Giants",
+            desc: "Jupiter and Saturn—massive outer planets composed mainly of hydrogen and helium gases with ring systems.",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/bosf/images/outer-planets-vertical-350x740-1.jpg?w=350&h=740&fit=clip"
+        },
+        "ice_giants": {
+            type: "Term Meaning",
+            title: "Ice Giants",
+            desc: "Uranus and Neptune—distant outer planets containing hydrogen, helium, methane, and ammonia.",
+            img: "https://science.nasa.gov/wp-content/uploads/2024/07/uranus-and-neptune.png?w=1280"
+        },
+        "mercury": {
+            type: "Planet Profile",
+            title: "Mercury",
+            desc: "Smallest planet and closest to the Sun; thin atmosphere with scorching days and freezing nights (Rotation: 59 days, Revolution: 88 days).",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg"
+        },
+        "venus": {
+            type: "Planet Profile",
+            title: "Venus",
+            desc: "Hottest planet due to volcanic activity and thick atmosphere; spins backwards (Rotation: 243 days, Revolution: 225 days).",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg"
+        },
+        "earth": {
+            type: "Planet Profile",
+            title: "Earth",
+            desc: "Our home planet (3rd from Sun, 5th in size); the only known planet supporting life with water, air, and moderate heat.",
+            img: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg"
+        },
+        "mars": {
+            type: "Planet Profile",
+            title: "Mars (The Red Planet)",
+            desc: "A cold desert planet with a thin atmosphere and 2 satellites (Rotation: >24 hrs, Revolution: 687 days).",
+            img: "https://www.nasa.gov/wp-content/uploads/2023/02/edu_srch_mars_the_red_planet.jpg"
+        },
+        "jupiter": {
+            type: "Planet Profile",
+            title: "Jupiter",
+            desc: "Largest gas giant with faint rings, composed mainly of hydrogen and helium, with 50 satellites (as of 2015).",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/bosf/images/outer-planets-vertical-350x740-1.jpg?w=350&h=740&fit=clip"
+        },
+        "saturn": {
+            type: "Planet Profile",
+            title: "Saturn",
+            desc: "Gas giant famous for its prominent rings first seen by Galileo in 1610 A.D.; has 53 satellites (as of 2015).",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/07/five-saturn-moons-from-cassini-pia12797.jpg?w=916"
+        },
+        "uranus": {
+            type: "Planet Profile",
+            title: "Uranus",
+            desc: "An ice giant whose methane gas gives it a distinct blue tint; has rings and 27 satellites.",
+            img: "https://science.nasa.gov/wp-content/uploads/2024/07/uranus-and-neptune.png?w=1280"
+        },
+        "neptune": {
+            type: "Planet Profile",
+            title: "Neptune",
+            desc: "Most distant planet from the Sun; an ice giant with hydrogen, helium, methane, and ammonia (165-year revolution).",
+            img: "https://science.nasa.gov/wp-content/uploads/2024/07/uranus-and-neptune.png?w=1280"
+        },
+        "dwarf_planet": {
+            type: "Term Meaning",
+            title: "Dwarf Planet",
+            desc: "A celestial body category established by the International Astronomical Union (IAU) in 2006 for bodies like Pluto and Eris.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/06/planets3x3-pluto-colormercury-axis-tilt-nolabels-1080p.00001-print.jpg"
+        },
+        "rotation": {
+            type: "Term Meaning",
+            title: "Rotation",
+            desc: "The spinning of the Earth on its own axis from west to east in about 24 hours, causing day and night.",
+            img: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg"
+        },
+        "revolution": {
+            type: "Term Meaning",
+            title: "Revolution",
+            desc: "The movement of the Earth around the Sun in a fixed orbit taking 365 days and 6 hours, which makes one year.",
+            img: "https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg"
+        },
+        "aryabhatta": {
+            type: "Historical Astronomer",
+            title: "Aryabhatta (5th Century CE)",
+            desc: "Ancient Indian astronomer who declared in the fifth century CE that the Earth is spherical in shape.",
+            img: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg"
+        },
+        "atmosphere": {
+            type: "Term Meaning",
+            title: "Atmosphere",
+            desc: "The protective envelope of air, gases, water vapour, and dust surrounding Earth that supports life and burns up incoming meteoroids.",
+            img: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg"
+        },
+        "satellites": {
+            type: "Term Meaning",
+            title: "Satellites (Latin: satellite = attendant)",
+            desc: "Heavenly bodies that revolve around their respective planets and shine by reflecting sunlight (e.g., the Moon).",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/07/five-saturn-moons-from-cassini-pia12797.jpg?w=916"
+        },
+        "craters": {
+            type: "Term Meaning",
+            title: "Craters",
+            desc: "Bowl-shaped depressions on the barren surface of the Moon formed by impacts from space rocks.",
+            img: "https://spaceplace.nasa.gov/how-many-moons/en/craters.jpg"
+        },
+        "new_moon": {
+            type: "Lunar Phase",
+            title: "New Moon (Amavasya)",
+            desc: "The phase when the illuminated side of the Moon faces away from Earth and is completely hidden from our view.",
+            img: "https://c.tadst.com/gfx/1200x630/moon-phases-explained.png?1"
+        },
+        /* Sentence Explanations */
+        "sent_celestial": {
+            type: "Sentence Meaning",
+            title: "What are Heavenly Bodies?",
+            desc: "Every natural object visible in the sky—whether it twinkles like a star or shines steadily like a planet or the Moon—belongs to the family of celestial bodies.",
+            img: "https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg"
+        },
+        "sent_universe": {
+            type: "Sentence Meaning",
+            title: "Meaning of the Universe",
+            desc: "Space has no boundaries; everything that exists—every galaxy, star, planet, and dust cloud—is contained inside the Universe.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg"
+        },
+        "sent_gravity": {
+            type: "Sentence Meaning",
+            title: "How Galaxies Stay Together",
+            desc: "Even though billions of stars are moving in space, their mutual gravity acts like invisible glue keeping the cluster intact.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/04/611265main_hubble_holidaywreath_full.jpg"
+        },
+        "sent_stars": {
+            type: "Sentence Meaning",
+            title: "Self-Luminous Nature of Stars",
+            desc: "Unlike planets or moons that only reflect light, stars produce their own light and heat through hot burning gases.",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/hpd/space-weather/SDO_02-03-26_1415UT_131red_4k.png?w=1200&fit=clip"
+        },
+        "sent_twinkle": {
+            type: "Sentence Meaning",
+            title: "Why Do Stars Twinkle?",
+            desc: "Moving air layers in Earth's atmosphere bend incoming starlight slightly back and forth, making stars appear to flicker or twinkle.",
+            img: "https://upload.wikimedia.org/wikipedia/commons/4/43/ESO-VLT-Laser-phot-33a-07.jpg"
+        },
+        "sent_constellation": {
+            type: "Sentence Meaning",
+            title: "Identifying Constellations",
+            desc: "Ancient sky-watchers connected bright stars with imaginary lines to spot recognizable shapes like bears or hunters.",
+            img: "https://earthsky.org/upl/2021/10/Big-Dipper-Little-Dipper-Polaris-e1635737478786.jpg"
+        },
+        "sent_orbits": {
+            type: "Sentence Meaning",
+            title: "Planetary Orbits",
+            desc: "Planets never wander randomly into each other; each follows its own dedicated invisible track (orbit) around the Sun.",
+            img: "https://cdn.hswstatic.com/gif/shutterstock-2751168911.jpg"
+        },
+        "sent_sun": {
+            type: "Sentence Meaning",
+            title: "Structure of the Sun",
+            desc: "You cannot land on the Sun because it has no solid ground—it is an enormous sphere of superheated gases held together by gravity.",
+            img: "https://assets.science.nasa.gov/dynamicimage/assets/science/hpd/space-weather/SDO_02-03-26_1415UT_131red_4k.png?w=1200&fit=clip"
+        },
+        "sent_geoid": {
+            type: "Sentence Meaning",
+            title: "Earth's Exact Shape",
+            desc: "Earth is not a rigid flat disc nor a mathematically perfect ball—it is slightly wider around the middle (equator) and slightly flat at the top and bottom (poles).",
+            img: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg"
+        },
+        "sent_atmosphere": {
+            type: "Sentence Meaning",
+            title: "Atmosphere as a Shield",
+            desc: "Incoming space rocks (meteoroids) burn up due to friction when they hit Earth's thick blanket of air, keeping us safe on the surface.",
+            img: "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/0/885/modis_wonderglobe_lrg.jpg"
+        },
+        "sent_satellites": {
+            type: "Sentence Meaning",
+            title: "What Satellites Do",
+            desc: "Just as planets orbit the Sun, natural satellites (moons) orbit their host planets.",
+            img: "https://science.nasa.gov/wp-content/uploads/2023/07/five-saturn-moons-from-cassini-pia12797.jpg?w=916"
+        },
+        "sent_moon_sync": {
+            type: "Sentence Meaning",
+            title: "Why We Only See One Side of the Moon",
+            desc: "Because the Moon takes the exact same time (27.3 days) to spin once on its axis as it does to orbit Earth once, the same hemisphere always faces us.",
+            img: "https://spaceplace.nasa.gov/how-many-moons/en/craters.jpg"
+        }
+    };
+
+    // Theme Toggle Logic
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    // Hovercard Logic
+    const hovercard = document.getElementById('wiki-hovercard');
+    const hcImg = document.getElementById('hc-img');
+    const hcType = document.getElementById('hc-type');
+    const hcTitle = document.getElementById('hc-title');
+    const hcDesc = document.getElementById('hc-desc');
+
+    document.querySelectorAll('.wiki-term, .wiki-sentence').forEach(el => {
+        el.addEventListener('mouseenter', (e) => {
+            e.stopPropagation();
+            const key = el.getAttribute('data-key');
+            const data = hoverDictionary[key];
+            if (!data) return;
+
+            hcType.textContent = data.type;
+            hcTitle.textContent = data.title;
+            hcDesc.innerHTML = data.desc;
+            hcImg.src = data.img;
+            hovercard.style.display = 'block';
+            positionCard(e);
+        });
+
+        el.addEventListener('mousemove', (e) => {
+            positionCard(e);
+        });
+
+        el.addEventListener('mouseleave', () => {
+            hovercard.style.display = 'none';
+        });
+    });
+
+    function positionCard(e) {
+        const cardWidth = 380;
+        const cardHeight = 330;
+        let x = e.clientX + 16;
+        let y = e.clientY + 16;
+
+        if (x + cardWidth > window.innerWidth - 15) {
+            x = e.clientX - cardWidth - 16;
+        }
+        if (y + cardHeight > window.innerHeight - 15) {
+            y = e.clientY - cardHeight - 16;
+        }
+        hovercard.style.left = Math.max(10, x) + 'px';
+        hovercard.style.top = Math.max(10, y) + 'px';
+    }
+
+    // Quick Search Jump
+    function highlightSearch() {
+        const query = document.getElementById('wikiSearch').value.trim().toLowerCase();
+        if (!query || query.length < 3) return;
+        const sections = document.querySelectorAll('h2, h3, p, td');
+        for (let el of sections) {
+            if (el.textContent.toLowerCase().includes(query)) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                break;
+            }
+        }
+    }
+</script>
+</body>
+</html>
